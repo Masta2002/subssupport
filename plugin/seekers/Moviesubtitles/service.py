@@ -50,10 +50,12 @@ def search_subtitles(file_original_path, title, tvshow, year, season, episode, s
     subtitles_list = []
     for div in BeautifulSoup(r.text, 'html.parser').select('div.subtitle'):
         img = div.find('img', src=re.compile(r'flags/'))
-        link = div.find('a', href=re.compile(r'^/subtitle-\d+\.html'))
-        if not img or not link or not link.b or img.get('alt') not in flags:
+        # the link used to be inside the div, now it wraps it
+        href = re.compile(r'^/subtitle-\d+\.html')
+        link = div.find('a', href=href) or div.find_parent('a', href=href)
+        if not img or not link or not div.b or img.get('alt') not in flags:
             continue
-        name = re.sub(r'\s+\S+ subtitles\b|\s*\(\)', '', link.b.get_text(' ', strip=True))  # drop "english subtitles"
+        name = re.sub(r'\s+\S+ subtitles\b|\s*\(\)', '', div.b.get_text(' ', strip=True))  # drop "english subtitles"
         parts = div.find('td', title='parts')
         if parts and parts.get_text(strip=True) not in ('', '1'):
             name += " [%s CDs]" % parts.get_text(strip=True)

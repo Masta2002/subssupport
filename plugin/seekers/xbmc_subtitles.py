@@ -391,7 +391,8 @@ class PrijevodiOnlineSeeker(XBMCSubtitlesAdapter):
     id = 'prijevodionline'
     provider_name = 'Prijevodi-Online'
     supported_langs = ['bs', 'hr', 'sr', 'mk', 'en']
-    default_settings = {}
+    # searching works without, downloads need the key
+    default_settings = {'PrijevodiOnline_API_KEY': {'label': _("API key"), 'type': 'text', 'default': '', 'pos': 0}}
     movie_search = True
     tvshow_search = True
 

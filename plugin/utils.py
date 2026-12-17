@@ -85,6 +85,15 @@ def decode(text, encodings, current_encoding=None, decode_from_start=False, dete
     if decode_from_start or current_encoding not in encodings:  # encoding group changed
         current_encoding = None
 
+    # a UTF-8 byte order mark wins over a remembered or guessed encoding (cleaned up files are written with it)
+    if current_encoding is None and text[:3] == codecs.BOM_UTF8:
+        utf8 = next((enc for enc in encodings if _codecName(enc) == 'utf-8'), None)
+        if utf8:
+            try:
+                return text.decode('utf-8'), utf8
+            except UnicodeDecodeError:
+                pass
+
     # encoding the user chose for this file before
     if current_encoding is None and preferred in encodings:
         try:
@@ -218,6 +227,93 @@ class SubsSyncStore(object):
             return True
         except Exception as e:
             print('[SubsSyncStore] cannot save %s: %s' % (self.path, e))
+            return False
+
+
+EVENT_SUFFIX_RE = re.compile(r'\s*\([^()]*\)\s*$')
+
+
+class ChannelDelayStore(object):
+    """Subtitle delay of the DVB player per channel and per event of the channel
+
+    {channel: {'delay': ms, 'fps': subtitles fps or None, 'time':, 'events': {eventKey(event name): {'delay':, 'fps':, 'time':}}}}
+    delay = subtitles time - time since the event start (EPG), the channel entry is the last saved one of the
+    channel and is used for events without an own entry. Based on SubsSupportPro by popking159 (MNASR).
+    """
+
+    def __init__(self, path, channelLimit=100, eventLimit=50):
+        self.path = path
+        self.channelLimit = channelLimit
+        self.eventLimit = eventLimit
+
+    def _load(self):
+        try:
+            with open(self.path, 'r') as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                return data
+        except Exception as e:
+            if os.path.exists(self.path):
+                print('[ChannelDelayStore] cannot load %s: %s' % (self.path, e))
+        return {}
+
+    @staticmethod
+    def eventKey(event):
+        """event name without case and a trailing bracket: the EPG adds e.g. an episode number "(29)" later"""
+        return EVENT_SUFFIX_RE.sub('', event or '').strip().lower()
+
+    def _eventEntry(self, events, event):
+        key = self.eventKey(event)
+        if not key:
+            return None, None
+        if key in events:
+            return key, events[key]
+        for name in events:
+            if self.eventKey(name) == key:
+                return name, events[name]
+        return None, None
+
+    def get(self, channel, event=None):
+        """(entry, True when it is the entry of the event) or (None, False)"""
+        entry = channel and self._load().get(channel)
+        if not entry:
+            return None, False
+        eventEntry = self._eventEntry(entry.get('events', {}), event)[1]
+        if eventEntry:
+            return eventEntry, True
+        return entry, False
+
+    def set(self, channel, event, delay, fps=None):
+        if not channel:
+            return False
+        data = self._load()
+        now = int(time.time())
+        value = {'delay': int(delay), 'fps': fps, 'time': now}
+        entry = data.setdefault(channel, {})
+        entry.update(value)
+        if self.eventKey(event):
+            events = entry.setdefault('events', {})
+            oldName = self._eventEntry(events, event)[0]
+            if oldName is not None:
+                del events[oldName]
+            events[self.eventKey(event)] = dict(value)
+            for name in sorted(events, key=lambda k: events[k].get('time', 0))[:max(0, len(events) - self.eventLimit)]:
+                del events[name]
+        for key in sorted(data, key=lambda k: data[k].get('time', 0))[:max(0, len(data) - self.channelLimit)]:
+            del data[key]
+        try:
+            folder = os.path.dirname(self.path)
+            if folder and not os.path.isdir(folder):
+                os.makedirs(folder)
+            tmp = self.path + '.tmp'
+            with open(tmp, 'w') as f:
+                json.dump(data, f, separators=(',', ':'))
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.path)
+            return True
+        except Exception as e:
+            print('[ChannelDelayStore] cannot save %s: %s' % (self.path, e))
             return False
 
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SubsSupport _ enigma2-plugin by mx3L\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 20:47+0200\n"
+"POT-Creation-Date: 2026-12-18 07:58+0100\n"
 "PO-Revision-Date: 2026-10-02 20:30+0200\n"
 "Last-Translator: Mr.Servo <mrservo via GitHub.com>\n"
 "Language-Team: OpenSPA <openspa.info>\n"
@@ -26,6 +26,12 @@ msgstr ""
 msgid "%s requires: %s"
 msgstr "%s benötigt: %s"
 
+msgid "5: Apply the saved delay"
+msgstr "5: Gespeicherte Verzögerung anwenden"
+
+msgid "6: Save the delay for this event and channel"
+msgstr "6: Verzögerung für diese Sendung und diesen Sender speichern"
+
 msgid "API key"
 msgstr "API-Schlüssel"
 
@@ -40,6 +46,10 @@ msgstr "Die Sprache des Untertitels zum Dateinamen hinzufügen"
 
 msgid "Adult Content: "
 msgstr "Inhalt für Erwachsene: "
+
+#, python-format
+msgid "Advertising lines: %d"
+msgstr "Werbezeilen: %d"
 
 msgid "Albanian"
 msgstr "Albanisch"
@@ -122,6 +132,9 @@ msgstr "Bulgarisch"
 msgid "Cancel"
 msgstr "Abbruch"
 
+msgid "Cannot clean up subtitles"
+msgstr "Untertitel können nicht bereinigt werden"
+
 msgid "Cannot decode subtitles. Try another encoding group"
 msgstr "Untertitel können nicht dekodiert werden. Versuchen Sie eine andere Kodierungsgruppe"
 
@@ -139,6 +152,12 @@ msgstr "Untertitel können nicht ausgewertet werden. Nicht unterstütztes Untert
 
 msgid "Cannot save download history, for details look in log"
 msgstr "Download-Verlauf kann nicht gespeichert werden, für Details siehe Protokoll"
+
+msgid "Cannot save the delay"
+msgstr "Verzögerung kann nicht gespeichert werden"
+
+msgid "Cannot save the delay, event is not available"
+msgstr "Verzögerung kann nicht gespeichert werden, keine Sendungsinformation verfügbar"
 
 msgid "Captcha was not entered"
 msgstr "Captcha wurde nicht eingegeben"
@@ -176,6 +195,12 @@ msgstr "Wählen Sie aus Web-Untertiteln"
 msgid "Choose subtitles"
 msgstr "Untertitel auswählen"
 
+msgid "Clean up"
+msgstr "Bereinigen"
+
+msgid "Clean up subtitles"
+msgstr "Untertitel bereinigen"
+
 msgid "Close"
 msgstr "Schließen"
 
@@ -208,6 +233,10 @@ msgstr "Dänisch"
 
 msgid "Default"
 msgstr "Standard"
+
+#, python-format
+msgid "Delay saved for this event and channel: %+.1f s"
+msgstr "Verzögerung für diese Sendung und diesen Sender gespeichert: %+.1f s"
 
 msgid "Details"
 msgstr "Details"
@@ -281,6 +310,10 @@ msgstr "Eingebundene Untertitel"
 msgid "Embedded subtitles settings"
 msgstr "Einstellungen für eingebundene Untertitel"
 
+#, python-format
+msgid "Empty subtitles removed: %d"
+msgstr "Leere Untertitel entfernt: %d"
+
 msgid "Enable title suggestions"
 msgstr "Titelvorschläge aktivieren"
 
@@ -292,6 +325,9 @@ msgstr "Kodierung"
 
 msgid "Encoding:"
 msgstr "Kodierung:"
+
+msgid "Ends a subtitle when the next one starts, subtitles starting at the same time are merged."
+msgstr "Beendet einen Untertitel, wenn der nächste beginnt; gleichzeitig beginnende Untertitel werden zusammengefasst."
 
 msgid "English"
 msgstr "Englisch"
@@ -353,6 +389,9 @@ msgstr "Der Dateiname darf nicht leer sein!"
 msgid "Finnish"
 msgstr "Finnisch"
 
+msgid "Fix overlapping times"
+msgstr "Überlappende Zeiten korrigieren"
+
 msgid "Font color (Bold)"
 msgstr "Schriftfarbe (Fett)"
 
@@ -386,6 +425,10 @@ msgstr "Schriftart (Regulär)"
 msgid "For more details please check search settings"
 msgstr "Weitere Details finden Sie in den Sucheinstellungen"
 
+#, python-format
+msgid "Formatting tags: %d"
+msgstr "Formatierungs-Tags: %d"
+
 msgid "French"
 msgstr "Französisch"
 
@@ -409,6 +452,10 @@ msgstr "Gestdown: zu viele Anfragen, in einer Minute erneut versuchen"
 
 msgid "Greek"
 msgstr "Griechisch"
+
+#, python-format
+msgid "Hearing impaired notes: %d"
+msgstr "Hinweise für Hörgeschädigte: %d"
 
 msgid "Hebrew"
 msgstr "Hebräisch"
@@ -448,6 +495,9 @@ msgstr "Japanisch"
 
 msgid "Kazakh"
 msgstr "Kasachisch"
+
+msgid "Key 6 in the DVB player saves the delay, key 5 applies it again."
+msgstr "Taste 6 im DVB-Player speichert die Verzögerung, Taste 5 wendet sie wieder an."
 
 msgid "Korean"
 msgstr "Koreanisch"
@@ -551,8 +601,14 @@ msgstr "Keine Genres verfügbar"
 msgid "No results found for: %s"
 msgstr "Keine Ergebnisse gefunden für: %s"
 
+msgid "No saved delay for this channel"
+msgstr "Keine gespeicherte Verzögerung für diesen Sender"
+
 msgid "No subtitles found :("
 msgstr "Keine Untertitel gefunden :("
+
+msgid "No subtitles left"
+msgstr "Keine Untertitel übrig"
 
 msgid "No tagline available"
 msgstr "Kein Slogan verfügbar"
@@ -611,6 +667,10 @@ msgstr "Downloadlimit der OpenSubtitles.org-Webseite erreicht (Captcha), später
 
 msgid "OpenSubtitles.org: too many requests, try again later"
 msgstr "OpenSubtitles.org: zu viele Anfragen, später erneut versuchen"
+
+#, python-format
+msgid "Overlapping times fixed: %d"
+msgstr "Überlappende Zeiten korrigiert: %d"
 
 #, python-format
 msgid "Override ratio for %s fps (standard is 1.0000)"
@@ -718,11 +778,44 @@ msgstr "Eintrag entfernen (Liste+Datei)"
 msgid "Remove action"
 msgstr "Aktion entfernen"
 
+msgid "Remove advertising lines"
+msgstr "Werbezeilen entfernen"
+
+msgid "Remove formatting tags"
+msgstr "Formatierungs-Tags entfernen"
+
+msgid "Remove hearing impaired notes"
+msgstr "Hinweise für Hörgeschädigte entfernen"
+
+msgid "Remove speaker names"
+msgstr "Sprechernamen entfernen"
+
+msgid "Removes [descriptions] and (sounds) and lines with only music notes."
+msgstr "Entfernt [Beschreibungen], (Geräusche) und Zeilen, die nur aus Notenzeichen bestehen."
+
+msgid "Removes italic, bold, color and position tags."
+msgstr "Entfernt Kursiv-, Fett-, Farb- und Positions-Tags."
+
+msgid "Removes names in capitals at the start of a line, e.g. 'JOHN:'."
+msgstr "Entfernt Namen in Großbuchstaben am Zeilenanfang, z. B. 'JOHN:'."
+
+msgid "Removes web addresses and credit lines of subtitle sites and translators."
+msgstr "Entfernt Webadressen und Hinweise von Untertitel-Seiten und Übersetzern."
+
 msgid "Reset"
 msgstr "Zurücksetzen"
 
 msgid "Reset Defaults"
 msgstr "Standardwerte"
+
+msgid "Restore original subtitles"
+msgstr "Original-Untertitel wiederherstellen"
+
+msgid "Restore the original subtitles from the backup?"
+msgstr "Original-Untertitel aus der Sicherung wiederherstellen?"
+
+msgid "Resume the subtitles before saving the delay"
+msgstr "Untertitel vor dem Speichern der Verzögerung fortsetzen"
 
 msgid "Romanian"
 msgstr "Rumänisch"
@@ -765,6 +858,14 @@ msgstr "Untertitel speichern in"
 
 msgid "Save to"
 msgstr "Speichern nach"
+
+#, python-format
+msgid "Saved delay of this channel applied: %+.1f s"
+msgstr "Gespeicherte Verzögerung des Senders angewendet: %+.1f s"
+
+#, python-format
+msgid "Saved delay of this event applied: %+.1f s"
+msgstr "Gespeicherte Verzögerung der Sendung angewendet: %+.1f s"
 
 msgid "Search"
 msgstr "Suche"
@@ -851,6 +952,10 @@ msgstr "Titel der Quelle nicht angegeben"
 msgid "Spanish"
 msgstr "Spanisch"
 
+#, python-format
+msgid "Speaker names: %d"
+msgstr "Sprechernamen: %d"
+
 msgid "Starting background tasks for details scraping and image download..."
 msgstr "Hintergrundaufgaben für Details und Bilder werden gestartet..."
 
@@ -915,6 +1020,14 @@ msgstr "Untertitel Position"
 
 msgid "Subtitles Time"
 msgstr "Untertitel Zeit"
+
+#, python-format
+msgid ""
+"Subtitles cleaned up and saved as\n"
+"%s"
+msgstr ""
+"Untertitel bereinigt und gespeichert als\n"
+"%s"
 
 msgid "Subtitles download path"
 msgstr "Untertitel Download-Pfad"
@@ -1009,6 +1122,10 @@ msgstr "Login testen"
 msgid "Thai"
 msgstr "Thailändisch"
 
+#, python-format
+msgid "The file is saved as UTF-8 SubRip (%s), the original is kept as .bak."
+msgstr "Die Datei wird als UTF-8-SubRip (%s) gespeichert, das Original bleibt als .bak erhalten."
+
 msgid ""
 "There are more subtitles in unpacked archive\n"
 " please select which one do you want to use"
@@ -1092,6 +1209,9 @@ msgstr "Urdu"
 msgid "Use File path"
 msgstr "Dateipfad verwenden"
 
+msgid "Use the saved delay of the event or channel"
+msgstr "Gespeicherte Verzögerung der Sendung oder des Senders verwenden"
+
 msgid "User defined"
 msgstr "Benutzerdefiniert"
 
@@ -1150,6 +1270,9 @@ msgstr "Bernstein"
 
 msgid "apply now"
 msgstr "jetzt anwenden"
+
+msgid "apply the saved delay of the event or channel"
+msgstr "gespeicherte Verzögerung der Sendung oder des Senders anwenden"
 
 msgid "beige"
 msgstr "Beige"
@@ -1372,6 +1495,9 @@ msgstr "setzt die Wiedergabe von Untertiteln fort"
 
 msgid "save"
 msgstr "speichern"
+
+msgid "save the delay for this event and channel"
+msgstr "Verzögerung für diese Sendung und diesen Sender speichern"
 
 msgid "search"
 msgstr "Suche"

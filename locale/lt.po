@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BH_SubsSupport\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 20:47+0200\n"
+"POT-Creation-Date: 2026-12-18 07:58+0100\n"
 "PO-Revision-Date: 2017-06-16 08:43+0300\n"
 "Last-Translator: Vytenis P. <vyteniui@gmail.com>\n"
 "Language-Team: Vytenis P. <vyteniui@edlonta.lt>\n"
@@ -24,6 +24,12 @@ msgstr ""
 msgid "%s requires: %s"
 msgstr ""
 
+msgid "5: Apply the saved delay"
+msgstr ""
+
+msgid "6: Save the delay for this event and channel"
+msgstr ""
+
 msgid "API key"
 msgstr ""
 
@@ -37,6 +43,10 @@ msgid "Add subtitle's language to filename"
 msgstr "Į failo vardą įtraukti subtitrų kalbą"
 
 msgid "Adult Content: "
+msgstr ""
+
+#, python-format
+msgid "Advertising lines: %d"
 msgstr ""
 
 msgid "Albanian"
@@ -120,6 +130,9 @@ msgstr ""
 msgid "Cancel"
 msgstr "Atšaukti"
 
+msgid "Cannot clean up subtitles"
+msgstr ""
+
 msgid "Cannot decode subtitles. Try another encoding group"
 msgstr "Subtitrų iškoduoti nepavyksta. Pabandykite kitą koduotę"
 
@@ -137,6 +150,12 @@ msgstr "Subtitrų apdoroti nepavyko. Nepalaikomas subtitrų formatas"
 
 msgid "Cannot save download history, for details look in log"
 msgstr "Atsisiuntimų istorijos išsaugoti nepavyko! Daugiau informacijos rasite žurnale"
+
+msgid "Cannot save the delay"
+msgstr ""
+
+msgid "Cannot save the delay, event is not available"
+msgstr ""
 
 msgid "Captcha was not entered"
 msgstr ""
@@ -174,6 +193,12 @@ msgstr "Pasirinkti subtitrus iš interneto"
 msgid "Choose subtitles"
 msgstr "Pasirinkti subtitrus"
 
+msgid "Clean up"
+msgstr ""
+
+msgid "Clean up subtitles"
+msgstr ""
+
 msgid "Close"
 msgstr ""
 
@@ -206,6 +231,10 @@ msgstr ""
 
 msgid "Default"
 msgstr "numatytasis"
+
+#, python-format
+msgid "Delay saved for this event and channel: %+.1f s"
+msgstr ""
 
 msgid "Details"
 msgstr ""
@@ -279,6 +308,10 @@ msgstr "Įterpti subtitrai"
 msgid "Embedded subtitles settings"
 msgstr "Įterptų subtitrų nuostatos"
 
+#, python-format
+msgid "Empty subtitles removed: %d"
+msgstr ""
+
 msgid "Enable title suggestions"
 msgstr ""
 
@@ -290,6 +323,9 @@ msgstr "Koduotė"
 
 msgid "Encoding:"
 msgstr "Koduotė:"
+
+msgid "Ends a subtitle when the next one starts, subtitles starting at the same time are merged."
+msgstr ""
 
 msgid "English"
 msgstr ""
@@ -351,6 +387,9 @@ msgstr "Failopavadinimas negali būti tuščias!"
 msgid "Finnish"
 msgstr ""
 
+msgid "Fix overlapping times"
+msgstr ""
+
 msgid "Font color (Bold)"
 msgstr "Šrifto spalva (paryškintas)"
 
@@ -384,6 +423,10 @@ msgstr "Šrifto tipas (įprastas)"
 msgid "For more details please check search settings"
 msgstr "Įšsamesnės informacijos gausite, patikrinę paieškos nustatymus"
 
+#, python-format
+msgid "Formatting tags: %d"
+msgstr ""
+
 msgid "French"
 msgstr ""
 
@@ -406,6 +449,10 @@ msgid "Gestdown: too many requests, try again in a minute"
 msgstr ""
 
 msgid "Greek"
+msgstr ""
+
+#, python-format
+msgid "Hearing impaired notes: %d"
 msgstr ""
 
 msgid "Hebrew"
@@ -445,6 +492,9 @@ msgid "Japanese"
 msgstr ""
 
 msgid "Kazakh"
+msgstr ""
+
+msgid "Key 6 in the DVB player saves the delay, key 5 applies it again."
 msgstr ""
 
 msgid "Korean"
@@ -549,8 +599,14 @@ msgstr ""
 msgid "No results found for: %s"
 msgstr ""
 
+msgid "No saved delay for this channel"
+msgstr ""
+
 msgid "No subtitles found :("
 msgstr "Subtitrų nerasta"
+
+msgid "No subtitles left"
+msgstr ""
 
 msgid "No tagline available"
 msgstr ""
@@ -608,6 +664,10 @@ msgid "OpenSubtitles.org website download limit reached (captcha), try again lat
 msgstr ""
 
 msgid "OpenSubtitles.org: too many requests, try again later"
+msgstr ""
+
+#, python-format
+msgid "Overlapping times fixed: %d"
 msgstr ""
 
 #, python-format
@@ -716,11 +776,44 @@ msgstr "Pašalinti įrašą (sąrašas+failas)"
 msgid "Remove action"
 msgstr "Pašalinti veiksmą"
 
+msgid "Remove advertising lines"
+msgstr ""
+
+msgid "Remove formatting tags"
+msgstr ""
+
+msgid "Remove hearing impaired notes"
+msgstr ""
+
+msgid "Remove speaker names"
+msgstr ""
+
+msgid "Removes [descriptions] and (sounds) and lines with only music notes."
+msgstr ""
+
+msgid "Removes italic, bold, color and position tags."
+msgstr ""
+
+msgid "Removes names in capitals at the start of a line, e.g. 'JOHN:'."
+msgstr ""
+
+msgid "Removes web addresses and credit lines of subtitle sites and translators."
+msgstr ""
+
 msgid "Reset"
 msgstr "Atkurti"
 
 msgid "Reset Defaults"
 msgstr "Atkurti į numatytasias"
+
+msgid "Restore original subtitles"
+msgstr ""
+
+msgid "Restore the original subtitles from the backup?"
+msgstr ""
+
+msgid "Resume the subtitles before saving the delay"
+msgstr ""
 
 msgid "Romanian"
 msgstr ""
@@ -763,6 +856,14 @@ msgstr "Išsaugoti subtitrus į"
 
 msgid "Save to"
 msgstr "Įrašyti į"
+
+#, python-format
+msgid "Saved delay of this channel applied: %+.1f s"
+msgstr ""
+
+#, python-format
+msgid "Saved delay of this event applied: %+.1f s"
+msgstr ""
 
 msgid "Search"
 msgstr "Paieška"
@@ -847,6 +948,10 @@ msgstr "Šaltinio pavadinimas nepateiktas"
 msgid "Spanish"
 msgstr ""
 
+#, python-format
+msgid "Speaker names: %d"
+msgstr ""
+
 msgid "Starting background tasks for details scraping and image download..."
 msgstr ""
 
@@ -911,6 +1016,12 @@ msgstr "Subtitrų padėtis"
 
 msgid "Subtitles Time"
 msgstr "Subtitrų laikas"
+
+#, python-format
+msgid ""
+"Subtitles cleaned up and saved as\n"
+"%s"
+msgstr ""
 
 msgid "Subtitles download path"
 msgstr "Subtitrų parsisiuntimo kelias"
@@ -999,6 +1110,10 @@ msgstr ""
 msgid "Thai"
 msgstr ""
 
+#, python-format
+msgid "The file is saved as UTF-8 SubRip (%s), the original is kept as .bak."
+msgstr ""
+
 msgid ""
 "There are more subtitles in unpacked archive\n"
 " please select which one do you want to use"
@@ -1082,6 +1197,9 @@ msgstr ""
 msgid "Use File path"
 msgstr "Kelias iki failo"
 
+msgid "Use the saved delay of the event or channel"
+msgstr ""
+
 msgid "User defined"
 msgstr "pasirinkta vartotojo"
 
@@ -1139,6 +1257,9 @@ msgid "amber"
 msgstr ""
 
 msgid "apply now"
+msgstr ""
+
+msgid "apply the saved delay of the event or channel"
 msgstr ""
 
 msgid "beige"
@@ -1361,6 +1482,9 @@ msgid "resumes subtitles playback"
 msgstr "pratęs subtitrų atkūrimą"
 
 msgid "save"
+msgstr ""
+
+msgid "save the delay for this event and channel"
 msgstr ""
 
 msgid "search"

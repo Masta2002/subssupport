@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SubsSupport _ enigma2-plugin by mx3L\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 20:47+0200\n"
+"POT-Creation-Date: 2026-12-18 07:58+0100\n"
 "PO-Revision-Date: 2018-04-20 17:46+0200\n"
 "Last-Translator: peter <sct2003@abv.bg>\n"
 "Language-Team: Bulgarian <>\n"
@@ -25,6 +25,12 @@ msgstr ""
 msgid "%s requires: %s"
 msgstr ""
 
+msgid "5: Apply the saved delay"
+msgstr ""
+
+msgid "6: Save the delay for this event and channel"
+msgstr ""
+
 msgid "API key"
 msgstr ""
 
@@ -38,6 +44,10 @@ msgid "Add subtitle's language to filename"
 msgstr "Добавяне езика към името на файла"
 
 msgid "Adult Content: "
+msgstr ""
+
+#, python-format
+msgid "Advertising lines: %d"
 msgstr ""
 
 msgid "Albanian"
@@ -121,6 +131,9 @@ msgstr ""
 msgid "Cancel"
 msgstr "Отказ"
 
+msgid "Cannot clean up subtitles"
+msgstr ""
+
 msgid "Cannot decode subtitles. Try another encoding group"
 msgstr "Субтитрите не могат да се декодират. Опитайте с друга група за кодиране"
 
@@ -138,6 +151,12 @@ msgstr "Субтитрите не могат да се обработят. Не�
 
 msgid "Cannot save download history, for details look in log"
 msgstr "Не може да се запише историята на изтеглянията, за подробности погледнете в лога"
+
+msgid "Cannot save the delay"
+msgstr ""
+
+msgid "Cannot save the delay, event is not available"
+msgstr ""
 
 msgid "Captcha was not entered"
 msgstr ""
@@ -175,6 +194,12 @@ msgstr "Избор на субтитри от Интернет"
 msgid "Choose subtitles"
 msgstr "Изберете субтитри"
 
+msgid "Clean up"
+msgstr ""
+
+msgid "Clean up subtitles"
+msgstr ""
+
 msgid "Close"
 msgstr ""
 
@@ -207,6 +232,10 @@ msgstr ""
 
 msgid "Default"
 msgstr "Стандартни"
+
+#, python-format
+msgid "Delay saved for this event and channel: %+.1f s"
+msgstr ""
 
 msgid "Details"
 msgstr ""
@@ -280,6 +309,10 @@ msgstr "Вградени Субтитри"
 msgid "Embedded subtitles settings"
 msgstr "Вградени субтитри"
 
+#, python-format
+msgid "Empty subtitles removed: %d"
+msgstr ""
+
 msgid "Enable title suggestions"
 msgstr ""
 
@@ -291,6 +324,9 @@ msgstr "Кодиране"
 
 msgid "Encoding:"
 msgstr "Кодиране:"
+
+msgid "Ends a subtitle when the next one starts, subtitles starting at the same time are merged."
+msgstr ""
 
 msgid "English"
 msgstr ""
@@ -352,6 +388,9 @@ msgstr "Името на файла не може да бъде празно!"
 msgid "Finnish"
 msgstr ""
 
+msgid "Fix overlapping times"
+msgstr ""
+
 msgid "Font color (Bold)"
 msgstr "Цвят на шрифта (Удебелен)"
 
@@ -385,6 +424,10 @@ msgstr "Шрифт (Обикновен)"
 msgid "For more details please check search settings"
 msgstr "За повече детайли вижте параметрите при търсене"
 
+#, python-format
+msgid "Formatting tags: %d"
+msgstr ""
+
 msgid "French"
 msgstr ""
 
@@ -407,6 +450,10 @@ msgid "Gestdown: too many requests, try again in a minute"
 msgstr ""
 
 msgid "Greek"
+msgstr ""
+
+#, python-format
+msgid "Hearing impaired notes: %d"
 msgstr ""
 
 msgid "Hebrew"
@@ -446,6 +493,9 @@ msgid "Japanese"
 msgstr ""
 
 msgid "Kazakh"
+msgstr ""
+
+msgid "Key 6 in the DVB player saves the delay, key 5 applies it again."
 msgstr ""
 
 msgid "Korean"
@@ -550,8 +600,14 @@ msgstr ""
 msgid "No results found for: %s"
 msgstr ""
 
+msgid "No saved delay for this channel"
+msgstr ""
+
 msgid "No subtitles found :("
 msgstr "Няма намерени субтитри :("
+
+msgid "No subtitles left"
+msgstr ""
 
 msgid "No tagline available"
 msgstr ""
@@ -609,6 +665,10 @@ msgid "OpenSubtitles.org website download limit reached (captcha), try again lat
 msgstr ""
 
 msgid "OpenSubtitles.org: too many requests, try again later"
+msgstr ""
+
+#, python-format
+msgid "Overlapping times fixed: %d"
 msgstr ""
 
 #, python-format
@@ -717,11 +777,44 @@ msgstr "Изтриване"
 msgid "Remove action"
 msgstr "При изтриване"
 
+msgid "Remove advertising lines"
+msgstr ""
+
+msgid "Remove formatting tags"
+msgstr ""
+
+msgid "Remove hearing impaired notes"
+msgstr ""
+
+msgid "Remove speaker names"
+msgstr ""
+
+msgid "Removes [descriptions] and (sounds) and lines with only music notes."
+msgstr ""
+
+msgid "Removes italic, bold, color and position tags."
+msgstr ""
+
+msgid "Removes names in capitals at the start of a line, e.g. 'JOHN:'."
+msgstr ""
+
+msgid "Removes web addresses and credit lines of subtitle sites and translators."
+msgstr ""
+
 msgid "Reset"
 msgstr "Стандартни"
 
 msgid "Reset Defaults"
 msgstr "Стандартни"
+
+msgid "Restore original subtitles"
+msgstr ""
+
+msgid "Restore the original subtitles from the backup?"
+msgstr ""
+
+msgid "Resume the subtitles before saving the delay"
+msgstr ""
 
 msgid "Romanian"
 msgstr ""
@@ -764,6 +857,14 @@ msgstr "Запис на субтитрите в"
 
 msgid "Save to"
 msgstr "Запис в"
+
+#, python-format
+msgid "Saved delay of this channel applied: %+.1f s"
+msgstr ""
+
+#, python-format
+msgid "Saved delay of this event applied: %+.1f s"
+msgstr ""
 
 msgid "Search"
 msgstr "Търсене"
@@ -848,6 +949,10 @@ msgstr "Няма заглавие"
 msgid "Spanish"
 msgstr ""
 
+#, python-format
+msgid "Speaker names: %d"
+msgstr ""
+
 msgid "Starting background tasks for details scraping and image download..."
 msgstr ""
 
@@ -912,6 +1017,12 @@ msgstr "Позиция"
 
 msgid "Subtitles Time"
 msgstr "Позиция на субтитрите"
+
+#, python-format
+msgid ""
+"Subtitles cleaned up and saved as\n"
+"%s"
+msgstr ""
 
 msgid "Subtitles download path"
 msgstr "Папка за сваляне"
@@ -1000,6 +1111,10 @@ msgstr ""
 msgid "Thai"
 msgstr ""
 
+#, python-format
+msgid "The file is saved as UTF-8 SubRip (%s), the original is kept as .bak."
+msgstr ""
+
 msgid ""
 "There are more subtitles in unpacked archive\n"
 " please select which one do you want to use"
@@ -1083,6 +1198,9 @@ msgstr ""
 msgid "Use File path"
 msgstr "При филма"
 
+msgid "Use the saved delay of the event or channel"
+msgstr ""
+
 msgid "User defined"
 msgstr "Избран от потребителя"
 
@@ -1140,6 +1258,9 @@ msgid "amber"
 msgstr ""
 
 msgid "apply now"
+msgstr ""
+
+msgid "apply the saved delay of the event or channel"
 msgstr ""
 
 msgid "beige"
@@ -1362,6 +1483,9 @@ msgid "resumes subtitles playback"
 msgstr "Плейване на субтитрите"
 
 msgid "save"
+msgstr ""
+
+msgid "save the delay for this event and channel"
 msgstr ""
 
 msgid "search"

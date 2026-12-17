@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SubsSupport\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 20:47+0200\n"
+"POT-Creation-Date: 2026-12-18 07:58+0100\n"
 "PO-Revision-Date: 2015-02-19 11:05+0100\n"
 "Last-Translator: mx3L <mxfitsat@gmail.com>\n"
 "Language-Team: mx3L <mxfitsat@gmail.com>\n"
@@ -26,6 +26,12 @@ msgstr ""
 msgid "%s requires: %s"
 msgstr ""
 
+msgid "5: Apply the saved delay"
+msgstr ""
+
+msgid "6: Save the delay for this event and channel"
+msgstr ""
+
 msgid "API key"
 msgstr ""
 
@@ -39,6 +45,10 @@ msgid "Add subtitle's language to filename"
 msgstr "Pridať jazyk titulkov k názvu súboru"
 
 msgid "Adult Content: "
+msgstr ""
+
+#, python-format
+msgid "Advertising lines: %d"
 msgstr ""
 
 msgid "Albanian"
@@ -122,6 +132,9 @@ msgstr ""
 msgid "Cancel"
 msgstr "Zrušiť"
 
+msgid "Cannot clean up subtitles"
+msgstr ""
+
 msgid "Cannot decode subtitles. Try another encoding group"
 msgstr "Nemôžem dekódovať titulky. Skúste použiť inú skupinu kódovaní."
 
@@ -138,6 +151,12 @@ msgid "Cannot parse subtitles. Not supported subtitles format"
 msgstr "Chyba načítania tituliek, nepodporovaný formát"
 
 msgid "Cannot save download history, for details look in log"
+msgstr ""
+
+msgid "Cannot save the delay"
+msgstr ""
+
+msgid "Cannot save the delay, event is not available"
 msgstr ""
 
 msgid "Captcha was not entered"
@@ -176,6 +195,12 @@ msgstr ""
 msgid "Choose subtitles"
 msgstr "Vybrať titulky"
 
+msgid "Clean up"
+msgstr ""
+
+msgid "Clean up subtitles"
+msgstr ""
+
 msgid "Close"
 msgstr ""
 
@@ -209,6 +234,10 @@ msgstr ""
 #, fuzzy
 msgid "Default"
 msgstr "Pôvodné nastavenie"
+
+#, python-format
+msgid "Delay saved for this event and channel: %+.1f s"
+msgstr ""
 
 msgid "Details"
 msgstr ""
@@ -282,6 +311,10 @@ msgstr "Vnorené titulky"
 msgid "Embedded subtitles settings"
 msgstr ""
 
+#, python-format
+msgid "Empty subtitles removed: %d"
+msgstr ""
+
 msgid "Enable title suggestions"
 msgstr ""
 
@@ -293,6 +326,9 @@ msgstr "Skupina kódovaní"
 
 msgid "Encoding:"
 msgstr "Kódovanie:"
+
+msgid "Ends a subtitle when the next one starts, subtitles starting at the same time are merged."
+msgstr ""
 
 msgid "English"
 msgstr ""
@@ -354,6 +390,9 @@ msgstr "Musíte zadať názov súboru!"
 msgid "Finnish"
 msgstr ""
 
+msgid "Fix overlapping times"
+msgstr ""
+
 msgid "Font color (Bold)"
 msgstr ""
 
@@ -387,6 +426,10 @@ msgstr ""
 msgid "For more details please check search settings"
 msgstr ""
 
+#, python-format
+msgid "Formatting tags: %d"
+msgstr ""
+
 msgid "French"
 msgstr ""
 
@@ -409,6 +452,10 @@ msgid "Gestdown: too many requests, try again in a minute"
 msgstr ""
 
 msgid "Greek"
+msgstr ""
+
+#, python-format
+msgid "Hearing impaired notes: %d"
 msgstr ""
 
 msgid "Hebrew"
@@ -448,6 +495,9 @@ msgid "Japanese"
 msgstr ""
 
 msgid "Kazakh"
+msgstr ""
+
+msgid "Key 6 in the DVB player saves the delay, key 5 applies it again."
 msgstr ""
 
 msgid "Korean"
@@ -552,8 +602,14 @@ msgstr ""
 msgid "No results found for: %s"
 msgstr ""
 
+msgid "No saved delay for this channel"
+msgstr ""
+
 msgid "No subtitles found :("
 msgstr "Nenašli sa žiadne titulky :("
+
+msgid "No subtitles left"
+msgstr ""
 
 msgid "No tagline available"
 msgstr ""
@@ -611,6 +667,10 @@ msgid "OpenSubtitles.org website download limit reached (captcha), try again lat
 msgstr ""
 
 msgid "OpenSubtitles.org: too many requests, try again later"
+msgstr ""
+
+#, python-format
+msgid "Overlapping times fixed: %d"
 msgstr ""
 
 #, python-format
@@ -720,11 +780,44 @@ msgstr "Zmazať Položku (Zoznam+Súbor)"
 msgid "Remove action"
 msgstr "Zmazať"
 
+msgid "Remove advertising lines"
+msgstr ""
+
+msgid "Remove formatting tags"
+msgstr ""
+
+msgid "Remove hearing impaired notes"
+msgstr ""
+
+msgid "Remove speaker names"
+msgstr ""
+
+msgid "Removes [descriptions] and (sounds) and lines with only music notes."
+msgstr ""
+
+msgid "Removes italic, bold, color and position tags."
+msgstr ""
+
+msgid "Removes names in capitals at the start of a line, e.g. 'JOHN:'."
+msgstr ""
+
+msgid "Removes web addresses and credit lines of subtitle sites and translators."
+msgstr ""
+
 msgid "Reset"
 msgstr ""
 
 msgid "Reset Defaults"
 msgstr "Pôvodné nastavenie"
+
+msgid "Restore original subtitles"
+msgstr ""
+
+msgid "Restore the original subtitles from the backup?"
+msgstr ""
+
+msgid "Resume the subtitles before saving the delay"
+msgstr ""
 
 msgid "Romanian"
 msgstr ""
@@ -767,6 +860,14 @@ msgstr "Uložiť titulky do"
 
 msgid "Save to"
 msgstr "Uložiť do"
+
+#, python-format
+msgid "Saved delay of this channel applied: %+.1f s"
+msgstr ""
+
+#, python-format
+msgid "Saved delay of this event applied: %+.1f s"
+msgstr ""
 
 msgid "Search"
 msgstr "Hľadať"
@@ -851,6 +952,10 @@ msgstr "Zdrojový názov nie je k dispozícii"
 msgid "Spanish"
 msgstr ""
 
+#, python-format
+msgid "Speaker names: %d"
+msgstr ""
+
 msgid "Starting background tasks for details scraping and image download..."
 msgstr ""
 
@@ -914,6 +1019,12 @@ msgid "Subtitles Position"
 msgstr ""
 
 msgid "Subtitles Time"
+msgstr ""
+
+#, python-format
+msgid ""
+"Subtitles cleaned up and saved as\n"
+"%s"
 msgstr ""
 
 msgid "Subtitles download path"
@@ -1003,6 +1114,10 @@ msgstr ""
 msgid "Thai"
 msgstr ""
 
+#, python-format
+msgid "The file is saved as UTF-8 SubRip (%s), the original is kept as .bak."
+msgstr ""
+
 msgid ""
 "There are more subtitles in unpacked archive\n"
 " please select which one do you want to use"
@@ -1086,6 +1201,9 @@ msgstr ""
 msgid "Use File path"
 msgstr "Použiť cestu k videu"
 
+msgid "Use the saved delay of the event or channel"
+msgstr ""
+
 msgid "User defined"
 msgstr "Uživateľsky definované"
 
@@ -1143,6 +1261,9 @@ msgid "amber"
 msgstr ""
 
 msgid "apply now"
+msgstr ""
+
+msgid "apply the saved delay of the event or channel"
 msgstr ""
 
 msgid "beige"
@@ -1365,6 +1486,9 @@ msgid "resumes subtitles playback"
 msgstr ""
 
 msgid "save"
+msgstr ""
+
+msgid "save the delay for this event and channel"
 msgstr ""
 
 msgid "search"
