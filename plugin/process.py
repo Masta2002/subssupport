@@ -81,9 +81,16 @@ class SubsLoader(object):
     def load(self, subfile, current_encoding=None, fps=None, preferred_encoding=None):
         filename = os.path.basename(subfile)
         self.log.info("<%s> loading ...", filename)
+        tried = set()
         while True:
             decoded_text, encoding = self._process_path(subfile, current_encoding, preferred_encoding)
             preferred_encoding = None
+            if encoding in tried:
+                # decode() skips the encodings which cannot decode the text and starts again at the first one,
+                # an encoding coming again means all of them were tried (a text file which is no subtitles
+                # file looped here forever)
+                raise NoSubtitlesParseError("no subtitles parsed with any encoding")
+            tried.add(encoding)
             try:
                 sublist = self._parse(decoded_text, os.path.splitext(subfile)[1], fps)
             except NoSubtitlesParseError:

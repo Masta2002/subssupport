@@ -9,6 +9,10 @@ from Screens.Setup import Setup
 from .subtitles import E2SubsSeeker, SubsSearch, initSubsSettings, \
     SubsSetupGeneral, SubsSearchSettings, SubsSetupExternal
 from .subtitlesdvb import SubsSupportDVB, SubsSetupDVBPlayer
+from .webif import registerWebChild
+
+# OpenWebif reads its plugin pages once when it starts (at session start), so register on import
+registerWebChild()
 
 
 def openSubtitlesSearch(session, **kwargs):

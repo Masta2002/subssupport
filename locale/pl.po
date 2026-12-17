@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SubsSupport\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 20:47+0200\n"
+"POT-Creation-Date: 2026-12-17 16:53+0100\n"
 "PO-Revision-Date: 2014-02-25 13:35+0100\n"
 "Last-Translator: mickey <mickeyreg@gmail.com>\n"
 "Language-Team: none <hosunio@tlen.pl>\n"
@@ -17,6 +17,10 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 
 #, python-format
+msgid "%d of %d subtitles change, %d are left."
+msgstr ""
+
+#, python-format
 msgid ""
 "%s\n"
 "as %s"
@@ -24,6 +28,12 @@ msgstr ""
 
 #, python-format
 msgid "%s requires: %s"
+msgstr ""
+
+msgid "5: Apply the saved delay"
+msgstr ""
+
+msgid "6: Save the delay for this event and channel"
 msgstr ""
 
 msgid "API key"
@@ -39,6 +49,13 @@ msgid "Add subtitle's language to filename"
 msgstr "Dodaj język napisów do nazwy"
 
 msgid "Adult Content: "
+msgstr ""
+
+#, python-format
+msgid "Advertising lines: %d"
+msgstr ""
+
+msgid "After"
 msgstr ""
 
 msgid "Albanian"
@@ -107,6 +124,9 @@ msgstr "Przezroczystość tła"
 msgid "Background type"
 msgstr "Typ tła"
 
+msgid "Before"
+msgstr ""
+
 msgid "Bengali"
 msgstr ""
 
@@ -121,6 +141,9 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Anuluj"
+
+msgid "Cannot clean up subtitles"
+msgstr ""
 
 msgid "Cannot decode subtitles. Try another encoding group"
 msgstr "Błąd dekodowania napisów. Spróbuj innego kodowania"
@@ -140,6 +163,12 @@ msgstr "Błąd odczytu napisów. Nie obsługiwany format"
 msgid "Cannot save download history, for details look in log"
 msgstr ""
 
+msgid "Cannot save the delay"
+msgstr ""
+
+msgid "Cannot save the delay, event is not available"
+msgstr ""
+
 msgid "Captcha was not entered"
 msgstr ""
 
@@ -153,6 +182,12 @@ msgid "Change encoding"
 msgstr "Zmiana kodowania"
 
 msgid "Change subssupport settings"
+msgstr ""
+
+msgid "Channel"
+msgstr ""
+
+msgid "Channel (all other events)"
 msgstr ""
 
 msgid "Check search parameters before subtitles search"
@@ -175,6 +210,15 @@ msgstr ""
 
 msgid "Choose subtitles"
 msgstr "Wybierz napisy"
+
+msgid "Clean up"
+msgstr ""
+
+msgid "Clean up subtitles"
+msgstr ""
+
+msgid "Clean up the file? The original is kept as .bak."
+msgstr ""
 
 msgid "Close"
 msgstr ""
@@ -209,6 +253,22 @@ msgstr ""
 #, fuzzy
 msgid "Default"
 msgstr "Ustawienia domyślne"
+
+msgid "Delay (s)"
+msgstr ""
+
+#, python-format
+msgid "Delay saved for this event and channel: %+.1f s"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete the channel with all its events?"
+msgstr ""
+
+msgid "Delete this entry?"
+msgstr ""
 
 msgid "Details"
 msgstr ""
@@ -282,6 +342,10 @@ msgstr "Napisy wbudowane"
 msgid "Embedded subtitles settings"
 msgstr ""
 
+#, python-format
+msgid "Empty subtitles removed: %d"
+msgstr ""
+
 msgid "Enable title suggestions"
 msgstr ""
 
@@ -294,14 +358,23 @@ msgstr "Kodowanie"
 msgid "Encoding:"
 msgstr "Kodowanie"
 
+msgid "Ends a subtitle when the next one starts, subtitles starting at the same time are merged."
+msgstr ""
+
 msgid "English"
 msgstr ""
 
 msgid "Entries count:"
 msgstr ""
 
+msgid "Entry not found"
+msgstr ""
+
 msgid "Episode"
 msgstr "Odcinek"
+
+msgid "Error"
+msgstr ""
 
 #, python-format
 msgid "Error loading details: %s"
@@ -319,6 +392,9 @@ msgid "Esperanto"
 msgstr ""
 
 msgid "Estonian"
+msgstr ""
+
+msgid "Event"
 msgstr ""
 
 msgid "Event Duration"
@@ -345,6 +421,9 @@ msgstr ""
 msgid "External subtitles style (live)"
 msgstr ""
 
+msgid "FPS"
+msgstr ""
+
 msgid "Filename"
 msgstr ""
 
@@ -352,6 +431,12 @@ msgid "Filename cannot be empty!"
 msgstr ""
 
 msgid "Finnish"
+msgstr ""
+
+msgid "Fix overlapping times"
+msgstr ""
+
+msgid "Folder"
 msgstr ""
 
 msgid "Font color (Bold)"
@@ -387,6 +472,13 @@ msgstr ""
 msgid "For more details please check search settings"
 msgstr ""
 
+#, python-format
+msgid "Formatting tags: %d"
+msgstr ""
+
+msgid "Frame rate, only for MicroDVD files"
+msgstr ""
+
 msgid "French"
 msgstr ""
 
@@ -409,6 +501,10 @@ msgid "Gestdown: too many requests, try again in a minute"
 msgstr ""
 
 msgid "Greek"
+msgstr ""
+
+#, python-format
+msgid "Hearing impaired notes: %d"
 msgstr ""
 
 msgid "Hebrew"
@@ -441,6 +537,12 @@ msgstr ""
 msgid "Invalid captcha text"
 msgstr ""
 
+msgid "Invalid delay"
+msgstr ""
+
+msgid "Invalid path"
+msgstr ""
+
 msgid "Italian"
 msgstr ""
 
@@ -448,6 +550,9 @@ msgid "Japanese"
 msgstr ""
 
 msgid "Kazakh"
+msgstr ""
+
+msgid "Key 6 in the DVB player saves the delay, key 5 applies it again."
 msgstr ""
 
 msgid "Korean"
@@ -518,6 +623,9 @@ msgstr "Film"
 msgid "Movie Details"
 msgstr ""
 
+msgid "Movies"
+msgstr ""
+
 msgid "NEXT (long): Manual +minutes jump"
 msgstr ""
 
@@ -539,6 +647,9 @@ msgstr ""
 msgid "No URL available for this movie."
 msgstr ""
 
+msgid "No backup found"
+msgstr ""
+
 msgid "No details available for this movie. Please view details first."
 msgstr ""
 
@@ -552,8 +663,20 @@ msgstr ""
 msgid "No results found for: %s"
 msgstr ""
 
+msgid "No saved delay for this channel"
+msgstr ""
+
+msgid "No saved delays yet. In the DVB player key 6 saves the delay."
+msgstr ""
+
+msgid "No subtitle files in this folder."
+msgstr ""
+
 msgid "No subtitles found :("
 msgstr "Nie znaleziono napisów :("
+
+msgid "No subtitles left"
+msgstr ""
 
 msgid "No tagline available"
 msgstr ""
@@ -574,6 +697,10 @@ msgid "Occitan"
 msgstr ""
 
 msgid "Off"
+msgstr ""
+
+#, python-format
+msgid "Only the first %d changes are shown."
 msgstr ""
 
 msgid "OpenSubtitles"
@@ -611,6 +738,13 @@ msgid "OpenSubtitles.org website download limit reached (captcha), try again lat
 msgstr ""
 
 msgid "OpenSubtitles.org: too many requests, try again later"
+msgstr ""
+
+msgid "Original restored"
+msgstr ""
+
+#, python-format
+msgid "Overlapping times fixed: %d"
 msgstr ""
 
 #, python-format
@@ -683,6 +817,9 @@ msgstr ""
 msgid "Press RED to open subtitle picker - Press OK to hide/unhide - Press MENU to open subtitle style settings - Press INFO to open help screen"
 msgstr ""
 
+msgid "Preview"
+msgstr ""
+
 msgid "Prijevodi-Online did not return a subtitle file"
 msgstr ""
 
@@ -691,6 +828,12 @@ msgstr "Dostawca"
 
 msgid "Provider name"
 msgstr "Nazwa dostawcy"
+
+msgid "Provider not found"
+msgstr ""
+
+msgid "Providers"
+msgstr ""
 
 msgid "RED: Open subtitle picker"
 msgstr ""
@@ -707,6 +850,9 @@ msgstr "Opóźnienie odświeżania"
 msgid "Release"
 msgstr "Wersja"
 
+msgid "Remove"
+msgstr ""
+
 msgid "Remove (file)"
 msgstr ""
 
@@ -719,11 +865,50 @@ msgstr ""
 msgid "Remove action"
 msgstr ""
 
+msgid "Remove advertising lines"
+msgstr ""
+
+msgid "Remove formatting tags"
+msgstr ""
+
+msgid "Remove hearing impaired notes"
+msgstr ""
+
+msgid "Remove speaker names"
+msgstr ""
+
+msgid "Removes [descriptions] and (sounds) and lines with only music notes."
+msgstr ""
+
+msgid "Removes italic, bold, color and position tags."
+msgstr ""
+
+msgid "Removes names in capitals at the start of a line, e.g. 'JOHN:'."
+msgstr ""
+
+msgid "Removes web addresses and credit lines of subtitle sites and translators."
+msgstr ""
+
 msgid "Reset"
 msgstr ""
 
 msgid "Reset Defaults"
 msgstr "Przywróć ustawienia domyślne"
+
+msgid "Restore original"
+msgstr ""
+
+msgid "Restore original subtitles"
+msgstr ""
+
+msgid "Restore the original file from the backup?"
+msgstr ""
+
+msgid "Restore the original subtitles from the backup?"
+msgstr ""
+
+msgid "Resume the subtitles before saving the delay"
+msgstr ""
 
 msgid "Romanian"
 msgstr ""
@@ -765,6 +950,27 @@ msgid "Save subtitles to"
 msgstr "Zapisz napisy do"
 
 msgid "Save to"
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+#, python-format
+msgid "Saved as %s"
+msgstr ""
+
+#, python-format
+msgid "Saved delay of this channel applied: %+.1f s"
+msgstr ""
+
+#, python-format
+msgid "Saved delay of this event applied: %+.1f s"
+msgstr ""
+
+msgid "Saved delays"
+msgstr ""
+
+msgid "Saved on"
 msgstr ""
 
 msgid "Search"
@@ -850,6 +1056,10 @@ msgstr "Nie podano tytułu źródła"
 msgid "Spanish"
 msgstr ""
 
+#, python-format
+msgid "Speaker names: %d"
+msgstr ""
+
 msgid "Starting background tasks for details scraping and image download..."
 msgstr ""
 
@@ -913,6 +1123,12 @@ msgid "Subtitles Position"
 msgstr ""
 
 msgid "Subtitles Time"
+msgstr ""
+
+#, python-format
+msgid ""
+"Subtitles cleaned up and saved as\n"
+"%s"
 msgstr ""
 
 msgid "Subtitles download path"
@@ -990,6 +1206,9 @@ msgstr ""
 msgid "TV show"
 msgstr "Serial"
 
+msgid "TV shows"
+msgstr ""
+
 msgid "Tamil"
 msgstr ""
 
@@ -1000,6 +1219,10 @@ msgid "Test login"
 msgstr ""
 
 msgid "Thai"
+msgstr ""
+
+#, python-format
+msgid "The file is saved as UTF-8 SubRip (%s), the original is kept as .bak."
 msgstr ""
 
 #, fuzzy
@@ -1086,6 +1309,9 @@ msgstr ""
 msgid "Use File path"
 msgstr "Użyj katalogu filmu"
 
+msgid "Use the saved delay of the event or channel"
+msgstr ""
+
 msgid "User defined"
 msgstr "Xdefiniowane przez użytkownika"
 
@@ -1143,6 +1369,12 @@ msgid "amber"
 msgstr ""
 
 msgid "apply now"
+msgstr ""
+
+msgid "apply the saved delay of the event or channel"
+msgstr ""
+
+msgid "backup"
 msgstr ""
 
 msgid "beige"
@@ -1289,6 +1521,9 @@ msgstr ""
 msgid "match %d%%"
 msgstr ""
 
+msgid "merged into the subtitle before"
+msgstr ""
+
 msgid "mint"
 msgstr ""
 
@@ -1317,6 +1552,9 @@ msgstr "brak danych do logowania, podaj dane i spróbuj ponownie"
 
 #, python-format
 msgid "no subtitle in %s"
+msgstr ""
+
+msgid "not set"
 msgstr ""
 
 msgid "offset"
@@ -1355,6 +1593,9 @@ msgstr "purpurowy"
 msgid "red"
 msgstr "czerwony"
 
+msgid "removed"
+msgstr ""
+
 msgid "reset subtitles delay/fps"
 msgstr ""
 
@@ -1367,11 +1608,17 @@ msgstr ""
 msgid "save"
 msgstr ""
 
+msgid "save the delay for this event and channel"
+msgstr ""
+
 msgid "search"
 msgstr ""
 
 msgid "seconds"
 msgstr "sekund"
+
+msgid "set - leave empty to keep it"
+msgstr ""
 
 msgid "settings"
 msgstr "ustawienia"

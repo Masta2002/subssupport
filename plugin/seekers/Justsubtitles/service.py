@@ -1,16 +1,20 @@
 # -*- coding: utf-8 -*-
-# JustSubtitles (justsubtitles.com): TMDb movie search + Next.js server action; the files are subdl.com
-# archives, fetched through the site's own /api/download proxy (dl.subdl.com answers 403 without an api key)
+# JustSubtitles (justsubtitles.com): TMDb movie search + server action of the movie page; the files are
+# subdl.com archives which the site, like we do, fetches straight from dl.subdl.com
 import json
 import os
 import re
 
+import requests
+
 from .. import _
 from ..seeker import BaseSubtitlesError, SubtitlesErrors
+from ..user_agents import get_api_user_agent
 from ..utilities import createSession, log, matchTitle, normalizeTitle, saveSubtitle, stripYear, wantedLanguages
 
 MAIN_URL = "https://www.justsubtitles.com"
 SEARCH_URL = "https://search.justsubtitles.com/api/search"
+DOWNLOAD_URL = "https://dl.subdl.com"
 TIMEOUT = 15
 DOWNLOAD_TIMEOUT = 30
 
@@ -19,7 +23,9 @@ SITE_LANGS = {'en': 'English', 'ar': 'Arabic', 'de': 'German', 'it': 'Italian', 
               'ja': 'Japanese', 'ko': 'Korean'}
 
 session = createSession(MAIN_URL + '/')
-_action_ids = {}  # page chunk url -> "findSubsForLang" server action id (changes with every site deployment)
+_action_ids = {}  # script url -> "findSubsForLang" server action id (changes with every site deployment)
+# "<hash>#findSubsForLang" (vinext) or the hex id of the older Next.js build
+ACTION_RE = re.compile(r'[`"\']([0-9a-f]+#findSubsForLang)[`"\']|createServerReference\)\("([0-9a-f]+)"')
 
 
 def find_movie(title, year):
@@ -33,35 +39,53 @@ def find_movie(title, year):
     return matchTitle(title, year, results) or (None, None)
 
 
+def movie_url(tmdb_id):
+    return '%s/movie/%s/x' % (MAIN_URL, tmdb_id)
+
+
 def get_action_id(tmdb_id):
-    page = session.get('%s/movie/%s/x' % (MAIN_URL, tmdb_id), timeout=TIMEOUT)
+    page = session.get(movie_url(tmdb_id), timeout=TIMEOUT)
     page.raise_for_status()
-    chunk = re.search(r'/_next/static/chunks/app/movie/[^"\']+\.js', page.text)
-    if not chunk:
+    # the scripts have hashed names, the one with the action is not marked: look for it in page order
+    scripts = []
+    for script in re.findall(r'/_next/static/chunks/[^"\'\s<>]+\.js', page.text):
+        if script not in scripts:
+            scripts.append(script)
+    if not scripts:
         raise BaseSubtitlesError(SubtitlesErrors.UNKNOWN_ERROR, _("justsubtitles: movie page script not found"))
-    chunk = chunk.group(0)
-    if chunk not in _action_ids:
-        js = session.get(MAIN_URL + chunk, timeout=TIMEOUT)
-        js.raise_for_status()
-        m = re.search(r'createServerReference\)\("([0-9a-f]+)"', js.text)
-        if not m:
-            raise BaseSubtitlesError(SubtitlesErrors.UNKNOWN_ERROR, _("justsubtitles: server action id not found"))
-        _action_ids[chunk] = m.group(1)
-    return _action_ids[chunk]
+    for script in scripts:
+        if script in _action_ids:
+            return _action_ids[script]
+    for script in scripts:
+        js = session.get(MAIN_URL + script, timeout=TIMEOUT)
+        if js.status_code != 200:
+            continue
+        m = ACTION_RE.search(js.text)
+        if m:
+            _action_ids[script] = m.group(1) or m.group(2)
+            return _action_ids[script]
+    raise BaseSubtitlesError(SubtitlesErrors.UNKNOWN_ERROR, _("justsubtitles: server action id not found"))
 
 
 def find_subs(action_id, tmdb_id, code, year):
     """Calls the site's findSubsForLang server action, returns the list of subtitle dicts."""
     body = json.dumps([str(tmdb_id), {'code': code.upper(), 'language': SITE_LANGS[code]}, year or ''])
-    r = session.post(MAIN_URL + '/', data=body, timeout=TIMEOUT, headers={
+    # the action has to be posted to the movie page, posted to "/" the site answers "{}"
+    r = session.post(movie_url(tmdb_id), data=body, timeout=TIMEOUT, headers={
         'Accept': 'text/x-component', 'Content-Type': 'text/plain;charset=UTF-8', 'Next-Action': action_id,
         'Origin': MAIN_URL})
     r.raise_for_status()
-    m = re.search(r'(?m)^1:', r.text)  # RSC row 1 holds the action result
-    if not m:
-        return []
-    data = json.JSONDecoder(strict=False).raw_decode(r.text, m.end())[0]
-    return (data.get('subtitles') or []) if isinstance(data, dict) else []
+    decoder = json.JSONDecoder(strict=False)
+    for m in re.finditer(r'(?m)^[0-9a-f]+:(?=[{\[])', r.text):  # RSC rows, one of them holds the result
+        try:
+            data = decoder.raw_decode(r.text, m.end())[0]
+        except ValueError:
+            continue
+        if isinstance(data, dict) and isinstance(data.get('returnValue'), dict):  # vinext: {"returnValue": {"ok", "data"}}
+            data = data['returnValue'].get('data')
+        if isinstance(data, dict) and 'subtitles' in data:
+            return data.get('subtitles') or []
+    return []
 
 
 def search_subtitles(file_original_path, title, tvshow, year, season, episode, set_temp, rar, lang1, lang2, lang3, stack):
@@ -94,9 +118,11 @@ def search_subtitles(file_original_path, title, tvshow, year, season, episode, s
 
 def download_subtitles(subtitles_list, pos, zip_subs, tmp_sub_dir, sub_folder, session_id):
     sub = subtitles_list[pos]
-    log(__name__, "downloading %s" % sub['url'])
-    r = session.get(MAIN_URL + '/api/download', timeout=DOWNLOAD_TIMEOUT, params={
-        'url': sub['url'], 'moviename': sub['movie'], 'year': sub['year'], 'backdrop': '', 'movieId': sub['tmdb_id']})
+    url = sub['url'] if sub['url'].startswith('http') else DOWNLOAD_URL + sub['url']
+    log(__name__, "downloading %s" % url)
+    # the site's /api/download proxy is gone, its page fetches the file straight from the cdn; the cdn's bot
+    # check blocks a browser user agent sent from a non-browser, our own agent name passes
+    r = requests.get(url, timeout=DOWNLOAD_TIMEOUT, headers={'User-Agent': get_api_user_agent(), 'Accept': '*/*'})
     r.raise_for_status()
     name = os.path.splitext(os.path.basename(sub['url']))[0]
     return False, sub['language_name'], saveSubtitle(tmp_sub_dir, name, r.content)

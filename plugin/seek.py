@@ -64,7 +64,7 @@ SUBTITLES_SEEKERS.append(MoviesubtitlesSeeker)
 SUBTITLES_SEEKERS.append(SubtitlecatSeeker)
 SUBTITLES_SEEKERS.append(Sub_Scene_comSeeker)
 SUBTITLES_SEEKERS.append(Subf2mSeeker)
-SUBTITLES_SEEKERS.append(MySubsSeeker)
+# my-subs.co / my-subs.net are down (Cloudflare 522 since 12/2026), add MySubsSeeker again when they are back
 SUBTITLES_SEEKERS.append(TitulkyComSeeker)
 SUBTITLES_SEEKERS.append(TitloviSeeker)
 SUBTITLES_SEEKERS.append(PrijevodiOnlineSeeker)
@@ -272,20 +272,20 @@ class SubsSeeker(object):
         subtitles_list = []
         if provider and provider in subtitles_dict:
             subtitles_list = subtitles_dict[provider]['list']
-            for sub in subtitles_list:
-                if 'provider' not in sub:
-                    sub['provider'] = provider
-                if 'country' not in sub:
-                    sub['country'] = langToCountry(languageTranslate(sub['language_name'], 0, 2))
+            for subtitle in subtitles_list:
+                if 'provider' not in subtitle:
+                    subtitle['provider'] = provider
+                if 'country' not in subtitle:
+                    subtitle['country'] = langToCountry(languageTranslate(subtitle['language_name'], 0, 2))
         else:
             for provider in subtitles_dict:
                 provider_list = subtitles_dict[provider]['list']
                 subtitles_list += provider_list
-                for sub in provider_list:
-                    if 'provider' not in sub:
-                        sub['provider'] = provider
-                    if 'country' not in sub:
-                        sub['country'] = langToCountry(languageTranslate(sub['language_name'], 0, 2))
+                for subtitle in provider_list:
+                    if 'provider' not in subtitle:
+                        subtitle['provider'] = provider
+                    if 'country' not in subtitle:
+                        subtitle['country'] = langToCountry(languageTranslate(subtitle['language_name'], 0, 2))
         if synced:
             subtitles_list = [x for x in subtitles_list if x['sync']]
         elif nonsynced:

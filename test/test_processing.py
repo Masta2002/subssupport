@@ -75,5 +75,23 @@ class LoaderTestCase(unittest.TestCase):
         #self.assertRaises((ParseError,ParserNotFoundError), self.subsloader.load, os.path.join(SUBS_PATH,'test_invalid_file.srt'))
         self.assertRaises((ParseError, ParserNotFoundError), self.subsloader.load, os.path.join(SUBS_PATH, 'test_vobsub.idx'))
 
+    def test_text_file_ends(self):
+        # a description .txt next to a video, the last encoding of the group cannot decode it:
+        # every encoding is tried once, then the error comes (looped forever before)
+        import tempfile
+        fd, path = tempfile.mkstemp(suffix='.txt')
+        text = u'Das Milliarden Dollar Gehirn (1967)\nGenres: Krimi, Drama\nVeröffentlicht: 1968-10-31\nGarçon\n'.encode('utf-8')
+        if len(text) % 2:
+            text += b'\n'  # utf-16 decodes it too
+        with os.fdopen(fd, 'wb') as f:
+            f.write(text)
+        try:
+            from SubsSupport.parsers import AssParser, SubViewerParser, WebVTTParser
+            loader = SubsLoader([SubRipParser, SubViewerParser, MicroDVDParser, AssParser, WebVTTParser],
+                                ['utf-8', 'utf-16', 'windows-1256', 'iso-8859-6', 'IBM864'])
+            self.assertRaises(ParseError, loader.load, path)
+        finally:
+            os.remove(path)
+
     def test_not_supported_size(self):
         self.assertRaises(LoadError, self.subsloader.load, os.path.join(SUBS_PATH, 'test_vobsub.sub'))

@@ -72,7 +72,8 @@ from .searchsubs import Messages
 from .seek import SubsSeeker, SubtitlesDownloadError, SubtitlesErrors, rankRelease
 from .seekers.utilities import N_, detectSearchParams, languageTranslate
 from skin import parseColor, parsePosition, parseFont
-from .utils import SimpleLogger, SubsSyncStore, toUnicode
+from .utils import SimpleLogger, SubsSyncStore, decode, load, toUnicode
+from . import cleanup
 from .Tmdb_scraper import search_movies, movie_details
 
 from . import _, __author__, __version__, __email__
@@ -503,6 +504,11 @@ def initEngineSettings(configsubsection):
     configsubsection.expert.refreshDelay = ConfigSelection(default="1000", choices=[("%d" % i, "%d ms" % i) for i in range(200, 3000, 200)])
 
 
+def initCleanupSettings(configsubsection):
+    for name, default in cleanup.DEFAULT_OPTIONS.items():
+        setattr(configsubsection, name, ConfigYesNo(default=default))
+
+
 def initSearchSettings(configsubsection):
     configsubsection.downloadHistory = ConfigSubsection()
     configsubsection.downloadHistory.enabled = ConfigYesNo(default=True)
@@ -576,6 +582,8 @@ def initSubsSettings(configSubsection=None):
     initEngineSettings(subtitles_settings.engine)
     subtitles_settings.search = ConfigSubsection()
     initSearchSettings(subtitles_settings.search)
+    subtitles_settings.cleanup = ConfigSubsection()
+    initCleanupSettings(subtitles_settings.cleanup)
     return subtitles_settings
 
 
@@ -762,6 +770,9 @@ class SubsSupportEmbedded(object):
         self.preferEmbedded = preferEmbedded
         self.__subStyles = {}
         self.selected_subtitle = None
+        self.__pendingSubtitle = None
+        self.__pendingTimer = eTimer()
+        self.__pendingTimer_conn = eConnectCallback(self.__pendingTimer.timeout, self.__enablePendingSubtitle)
         self.subtitle_window = self.session.instantiateDialog(SubsEmbeddedScreen, self.subsSettings.embedded)
         self.subtitle_window.hide()
         if isinstance(self, Screen):
@@ -782,6 +793,7 @@ class SubsSupportEmbedded(object):
         return service and service.subtitle()
 
     def __serviceChanged(self):
+        self._cancelPendingSubtitle()
         if self.selected_subtitle:
             self.selected_subtitle = None
             self.subtitle_window.hide()
@@ -793,8 +805,28 @@ class SubsSupportEmbedded(object):
             if cachedsubtitle:
                 self.enableSubtitle(cachedsubtitle)
 
+    def enableSubtitleDeferred(self, selectedSubtitle, delay=500):
+        """Switch the embedded track a moment later, once the video plays again.
+
+        Older servicemp3 builds deadlock (endless spinner, reboot needed) when the
+        text stream is switched while the pipeline is paused, which is the case
+        right after the subtitles menu when it paused the video.
+        """
+        self.__pendingSubtitle = selectedSubtitle
+        self.__pendingTimer.start(delay, True)
+
+    def __enablePendingSubtitle(self):
+        selectedSubtitle, self.__pendingSubtitle = self.__pendingSubtitle, None
+        if selectedSubtitle and self.subtitle_window is not None:
+            self.enableSubtitle(selectedSubtitle)
+
+    def _cancelPendingSubtitle(self):
+        self.__pendingTimer.stop()
+        self.__pendingSubtitle = None
+
     def enableSubtitle(self, selectedSubtitle):
         print('[SubsSupportEmbedded] enableSubtitle', selectedSubtitle)
+        self._cancelPendingSubtitle()
         subtitle = self.getCurrentServiceSubtitle()
         self.selected_subtitle = selectedSubtitle
         if subtitle and self.selected_subtitle:
@@ -808,12 +840,15 @@ class SubsSupportEmbedded(object):
                 subtitle.disableSubtitles(self.subtitle_window.instance)
             self.subtitle_window.hide()
 
-    def restartSubtitle(self):
+    def restartSubtitle(self, deferred=False):
         if self.selected_subtitle:
             print('[SubsSupportEmbedded] restart embedded subtitles')
-            self.enableSubtitle(self.selected_subtitle)
+            if deferred:
+                self.enableSubtitleDeferred(self.selected_subtitle)
+            else:
+                self.enableSubtitle(self.selected_subtitle)
 
-    def resetEmbeddedSubs(self, reloadScreen=False):
+    def resetEmbeddedSubs(self, reloadScreen=False, deferRestart=False):
         if QuickSubtitlesConfigMenu:
             return
         print('[SubsSupportEmbedded] updating  embedded screen')
@@ -847,7 +882,7 @@ class SubsSupportEmbedded(object):
             self.subtitle_window = None
             self.subtitle_window = self.session.instantiateDialog(SubsEmbeddedScreen, self.subsSettings.embedded)
             self.subtitle_window.hide()
-            self.restartSubtitle()
+            self.restartSubtitle(deferRestart)
 
     def _parseEmbeddedStyles(self, filename):
         if filename in self.__subStyles:
@@ -917,6 +952,7 @@ class SubsSupportEmbedded(object):
                     break
 
     def exitEmbeddedSubs(self):
+        self._cancelPendingSubtitle()
         if self.subtitle_window is not None:
             self.session.deleteDialog(self.subtitle_window)
             self.subtitle_window = None
@@ -962,6 +998,7 @@ class SubsSupport(SubsSupportEmbedded):
         self.__startDelay = int(self.subsSettings.engine.expert.startDelay.value)
         self.__defaultPath = None
         self.__isServiceSet = False
+        self.__pausedVideo = False
         self.__subclassOfScreen = isinstance(self, Screen)
         self.__forceDefaultPath = forceDefaultPath
         self.__showGUIInfoMessages = showGUIInfoMessages
@@ -1221,12 +1258,14 @@ class SubsSupport(SubsSupportEmbedded):
         if not self.__working and not (self.__subclassOfScreen and not self.__isServiceSet):
             self.__autoSearch.stop()  # the user chooses now
             self.__alreadyPausedVideo = False
+            self.__pausedVideo = False
             if self.subsSettings.pauseVideoOnSubtitlesMenu.value:
                 print('[SubsSupport] stopVideoOnSubtitlesMenu: True')
                 if isinstance(self, InfoBarSeek):
                     if self.seekstate == InfoBarSeek.SEEK_STATE_PLAY:
                         print('[SubsSupport] pausing video')
                         self.setSeekState(InfoBarSeek.SEEK_STATE_PAUSE)
+                        self.__pausedVideo = True
                     else:
                         print('[SubsSupport] video is already paused')
                         self.__alreadyPausedVideo = True
@@ -1275,6 +1314,7 @@ class SubsSupport(SubsSupportEmbedded):
 
     def exitSubs(self):
         """This method should be called at the end of usage of this class"""
+        self._cancelPendingSubtitle()
         self.hideSubsDialog()
         self.__autoSearch.stop()
         self.__flushSync()
@@ -1301,7 +1341,7 @@ class SubsSupport(SubsSupportEmbedded):
                      changedEncodingGroup, changedShadowType, reloadEmbeddedScreen, turnOff, forceReload=False):
         if self.embeddedEnabled and self.embeddedSupport and not subsEmbedded and not turnOff and not subsPath:
             print("embedded settings changed")
-            self.resetEmbeddedSubs(reloadEmbeddedScreen)
+            self.resetEmbeddedSubs(reloadEmbeddedScreen, deferRestart=self.__pausedVideo)
         elif turnOff:
             print('[SubsSupport] turn off')
             if self.embeddedSupport and self.embeddedEnabled:
@@ -1313,7 +1353,11 @@ class SubsSupport(SubsSupportEmbedded):
             if self.__loaded:
                 self.resetSubs()
             self.__subsScreen.hide()
-            self.enableSubtitle(subsEmbedded)
+            if self.__pausedVideo:
+                # the video is resumed at the end of this callback, switch the track after that
+                self.enableSubtitleDeferred(subsEmbedded)
+            else:
+                self.enableSubtitle(subsEmbedded)
         elif subsPath is not None:
             if self.embeddedEnabled:
                 self.enableSubtitle(None)
@@ -2319,6 +2363,10 @@ class SubsMenu(Screen):
         if not self.embeddedEnabled:
             if self.subfile is not None and not self.newSelection:
                 self.menu.append((_('Change encoding'), 'encoding'))
+                if self.encoding and os.path.isfile(self.subfile):
+                    self.menu.append((_('Clean up subtitles'), 'cleanup'))
+                if os.path.isfile(cleanup.backupPath(self.subfile)):
+                    self.menu.append((_('Restore original subtitles'), 'restore'))
             self.menu.append((_('Subtitles settings'), 'settings'))
         if self.embeddedEnabled and QuickSubtitlesConfigMenu:
             self.menu.append((_('Subtitles settings (embedded)'), 'settings_embedded_pli'))
@@ -2344,6 +2392,10 @@ class SubsMenu(Screen):
         elif mode == 'encoding':
             self.changeEncoding = True
             self.cancel()
+        elif mode == 'cleanup':
+            self.session.openWithCallback(self.cleanupCB, SubsCleanup, self.infobar.subsSettings.cleanup, self.subfile, self.encoding)
+        elif mode == 'restore':
+            self.session.openWithCallback(self.restoreCB, MessageBox, _("Restore the original subtitles from the backup?"), MessageBox.TYPE_YESNO)
         elif mode == 'subsoff':
             self.turnOff = True
             if self.subfile is not None:
@@ -2427,6 +2479,19 @@ class SubsMenu(Screen):
             self.cancel()
         # self.initGUI()
 
+    def cleanupCB(self, subsPath=None):
+        if subsPath:
+            self.subsChooserCB(subsPath, None, True)
+
+    def restoreCB(self, answer):
+        if answer:
+            try:
+                cleanup.restoreBackup(self.subfile)
+            except OSError as e:
+                self.session.open(MessageBox, str(e), MessageBox.TYPE_ERROR)
+                return
+            self.subsChooserCB(self.subfile, None, True)
+
     def subsSetupCB(self, changedSettings=False, changedEncodingGroup=False,
                     changedShadowType=False):
         self.changedSettings = changedSettings
@@ -2439,6 +2504,79 @@ class SubsMenu(Screen):
     def cancel(self):
         self.close(self.subfile, self.embeddedSubtitle, self.changedSettings, self.changeEncoding,
                    self.changedEncodingGroup, self.changedShadowType, self.reloadEmbeddedScreen, self.turnOff, self.forceReload)
+
+
+def readCleanupCues(subsPath, encodings, fps=None):
+    """(cues, encoding) of a subtitles file for the clean-up, the encoding is detected within encodings"""
+    if os.path.splitext(subsPath)[1].lower() == '.srt':
+        text, encoding = decode(load(subsPath), encodings)
+        cues = cleanup.parseSrt(text)
+        if cues:
+            return cues, encoding
+    # other formats (or a .srt in another format): the parsed list, formatting is reduced to italic/bold
+    sublist, encoding = SubsLoader(PARSERS, encodings).load(subsPath, fps=fps)
+    return cleanup.cuesFromSubList(sublist), encoding
+
+
+class SubsCleanup(BaseMenuScreen):
+    """Cleans up the loaded subtitles file and saves it as UTF-8 SubRip, closes with the path of the cleaned file"""
+
+    def __init__(self, session, cleanupSettings, subsPath, encoding):
+        BaseMenuScreen.__init__(self, session, _("Clean up subtitles"))
+        self.cleanupSettings = cleanupSettings
+        self.subsPath = subsPath
+        self.encoding = encoding
+        self["key_green"].setText(_("Clean up"))
+        self["key_blue"].setText("")
+        self["config"].onSelectionChanged.append(self.updateDescription)
+
+    def updateDescription(self):
+        current = self["config"].getCurrent()
+        self["description"].setText(current and len(current) > 2 and current[2] or "")
+
+    def resetDefaults(self):
+        pass
+
+    def buildMenu(self):
+        settings = self.cleanupSettings
+        self["config"].setList([
+            getConfigListEntry(_("Remove hearing impaired notes"), settings.hearingImpaired,
+                               _("Removes [descriptions] and (sounds) and lines with only music notes.")),
+            getConfigListEntry(_("Remove speaker names"), settings.speakers,
+                               _("Removes names in capitals at the start of a line, e.g. 'JOHN:'.")),
+            getConfigListEntry(_("Remove formatting tags"), settings.tags,
+                               _("Removes italic, bold, color and position tags.")),
+            getConfigListEntry(_("Remove advertising lines"), settings.ads,
+                               _("Removes web addresses and credit lines of subtitle sites and translators.")),
+            getConfigListEntry(_("Fix overlapping times"), settings.overlaps,
+                               _("Ends a subtitle when the next one starts, subtitles starting at the same time are merged.")),
+        ])
+        self["footnote"].setText(_("The file is saved as UTF-8 SubRip (%s), the original is kept as .bak.") % os.path.basename(cleanup.outputPath(self.subsPath)))
+        self.updateDescription()
+
+    def keySave(self):
+        for x in self.configElements():
+            x.save()
+        configfile.save()
+        options = dict((name, getattr(self.cleanupSettings, name).value) for name in cleanup.DEFAULT_OPTIONS)
+        try:
+            cues, stats = cleanup.cleanCues(readCleanupCues(self.subsPath, [self.encoding], getFps(self.session))[0], options)
+            if not cues:
+                raise ValueError(_("No subtitles left"))
+            outPath = cleanup.outputPath(self.subsPath)
+            cleanup.writeSrt(outPath, cues)
+        except Exception as e:
+            traceback.print_exc()
+            self.session.open(MessageBox, _("Cannot clean up subtitles") + "\n\n" + str(e), MessageBox.TYPE_ERROR)
+            return
+        lines = [_("Hearing impaired notes: %d") % stats['hearingImpaired'],
+                 _("Speaker names: %d") % stats['speakers'],
+                 _("Formatting tags: %d") % stats['tags'],
+                 _("Advertising lines: %d") % stats['ads'],
+                 _("Empty subtitles removed: %d") % stats['empty'],
+                 _("Overlapping times fixed: %d") % stats['overlaps']]
+        message = _("Subtitles cleaned up and saved as\n%s") % os.path.basename(outPath) + "\n\n" + "\n".join(lines)
+        self.session.openWithCallback(lambda *args: self.close(outPath), MessageBox, message, MessageBox.TYPE_INFO)
 
 # rework
 

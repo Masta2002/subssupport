@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 20:47+0200\n"
+"POT-Creation-Date: 2026-12-17 16:53+0100\n"
 "PO-Revision-Date: 2020-10-02 15:59+0200\n"
 "Last-Translator: Frenske <voorzitter@openpli.org>\n"
 "Language-Team: \n"
@@ -19,6 +19,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #, python-format
+msgid "%d of %d subtitles change, %d are left."
+msgstr ""
+
+#, python-format
 msgid ""
 "%s\n"
 "as %s"
@@ -26,6 +30,12 @@ msgstr ""
 
 #, python-format
 msgid "%s requires: %s"
+msgstr ""
+
+msgid "5: Apply the saved delay"
+msgstr ""
+
+msgid "6: Save the delay for this event and channel"
 msgstr ""
 
 msgid "API key"
@@ -41,6 +51,13 @@ msgid "Add subtitle's language to filename"
 msgstr "Voeg de ondertiteltaal toe aan het bestand"
 
 msgid "Adult Content: "
+msgstr ""
+
+#, python-format
+msgid "Advertising lines: %d"
+msgstr ""
+
+msgid "After"
 msgstr ""
 
 msgid "Albanian"
@@ -109,6 +126,9 @@ msgstr "Transparantie van de achtergrond"
 msgid "Background type"
 msgstr "Type achtergrond"
 
+msgid "Before"
+msgstr ""
+
 msgid "Bengali"
 msgstr ""
 
@@ -123,6 +143,9 @@ msgstr ""
 
 msgid "Cancel"
 msgstr "Annuleren"
+
+msgid "Cannot clean up subtitles"
+msgstr ""
 
 msgid "Cannot decode subtitles. Try another encoding group"
 msgstr "Kan de ondertitels niet decoderen. Probeer een andere encoding"
@@ -142,6 +165,12 @@ msgstr "Kan de ondertitels niet ontleden. Ondertitelformaat is niet ondersteund"
 msgid "Cannot save download history, for details look in log"
 msgstr "Kan de downloadgeschiedenis niet opslaan, kijk voor details in het log"
 
+msgid "Cannot save the delay"
+msgstr ""
+
+msgid "Cannot save the delay, event is not available"
+msgstr ""
+
 msgid "Captcha was not entered"
 msgstr ""
 
@@ -156,6 +185,12 @@ msgstr "Wijzig de codering"
 
 msgid "Change subssupport settings"
 msgstr "Wijzig de instellingen van de applicatie"
+
+msgid "Channel"
+msgstr ""
+
+msgid "Channel (all other events)"
+msgstr ""
 
 msgid "Check search parameters before subtitles search"
 msgstr "Check de zoekparameters voordat u gaat zoeken"
@@ -177,6 +212,15 @@ msgstr "Zoek direct vanaf het internet"
 
 msgid "Choose subtitles"
 msgstr "Kies de ondertitels"
+
+msgid "Clean up"
+msgstr ""
+
+msgid "Clean up subtitles"
+msgstr ""
+
+msgid "Clean up the file? The original is kept as .bak."
+msgstr ""
 
 msgid "Close"
 msgstr ""
@@ -210,6 +254,22 @@ msgstr ""
 
 msgid "Default"
 msgstr "Standaard"
+
+msgid "Delay (s)"
+msgstr ""
+
+#, python-format
+msgid "Delay saved for this event and channel: %+.1f s"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete the channel with all its events?"
+msgstr ""
+
+msgid "Delete this entry?"
+msgstr ""
 
 msgid "Details"
 msgstr ""
@@ -283,6 +343,10 @@ msgstr "Ingebakken Ondertitels"
 msgid "Embedded subtitles settings"
 msgstr "Instellingen embedded ondertitels"
 
+#, python-format
+msgid "Empty subtitles removed: %d"
+msgstr ""
+
 msgid "Enable title suggestions"
 msgstr ""
 
@@ -295,14 +359,23 @@ msgstr "Codering"
 msgid "Encoding:"
 msgstr "Codering:"
 
+msgid "Ends a subtitle when the next one starts, subtitles starting at the same time are merged."
+msgstr ""
+
 msgid "English"
 msgstr ""
 
 msgid "Entries count:"
 msgstr "Tel het aantal:"
 
+msgid "Entry not found"
+msgstr ""
+
 msgid "Episode"
 msgstr "Episode"
+
+msgid "Error"
+msgstr ""
 
 #, python-format
 msgid "Error loading details: %s"
@@ -320,6 +393,9 @@ msgid "Esperanto"
 msgstr ""
 
 msgid "Estonian"
+msgstr ""
+
+msgid "Event"
 msgstr ""
 
 msgid "Event Duration"
@@ -346,6 +422,9 @@ msgstr "Instellingen externe ondertitels"
 msgid "External subtitles style (live)"
 msgstr ""
 
+msgid "FPS"
+msgstr ""
+
 msgid "Filename"
 msgstr "Bestandsnaam"
 
@@ -353,6 +432,12 @@ msgid "Filename cannot be empty!"
 msgstr "Bestandsnaam kan niet leeg zijn!"
 
 msgid "Finnish"
+msgstr ""
+
+msgid "Fix overlapping times"
+msgstr ""
+
+msgid "Folder"
 msgstr ""
 
 msgid "Font color (Bold)"
@@ -388,6 +473,13 @@ msgstr "Lettertype (Standaard)"
 msgid "For more details please check search settings"
 msgstr "Raadpleeg de zoekinstellingen voor meer informatie"
 
+#, python-format
+msgid "Formatting tags: %d"
+msgstr ""
+
+msgid "Frame rate, only for MicroDVD files"
+msgstr ""
+
 msgid "French"
 msgstr ""
 
@@ -410,6 +502,10 @@ msgid "Gestdown: too many requests, try again in a minute"
 msgstr ""
 
 msgid "Greek"
+msgstr ""
+
+#, python-format
+msgid "Hearing impaired notes: %d"
 msgstr ""
 
 msgid "Hebrew"
@@ -442,6 +538,12 @@ msgstr ""
 msgid "Invalid captcha text"
 msgstr ""
 
+msgid "Invalid delay"
+msgstr ""
+
+msgid "Invalid path"
+msgstr ""
+
 msgid "Italian"
 msgstr ""
 
@@ -449,6 +551,9 @@ msgid "Japanese"
 msgstr ""
 
 msgid "Kazakh"
+msgstr ""
+
+msgid "Key 6 in the DVB player saves the delay, key 5 applies it again."
 msgstr ""
 
 msgid "Korean"
@@ -519,6 +624,9 @@ msgstr "Film"
 msgid "Movie Details"
 msgstr ""
 
+msgid "Movies"
+msgstr ""
+
 msgid "NEXT (long): Manual +minutes jump"
 msgstr ""
 
@@ -540,6 +648,9 @@ msgstr ""
 msgid "No URL available for this movie."
 msgstr ""
 
+msgid "No backup found"
+msgstr ""
+
 msgid "No details available for this movie. Please view details first."
 msgstr ""
 
@@ -553,8 +664,20 @@ msgstr ""
 msgid "No results found for: %s"
 msgstr ""
 
+msgid "No saved delay for this channel"
+msgstr ""
+
+msgid "No saved delays yet. In the DVB player key 6 saves the delay."
+msgstr ""
+
+msgid "No subtitle files in this folder."
+msgstr ""
+
 msgid "No subtitles found :("
 msgstr "Er zijn geen ondertitels gevonden."
+
+msgid "No subtitles left"
+msgstr ""
 
 msgid "No tagline available"
 msgstr ""
@@ -575,6 +698,10 @@ msgid "Occitan"
 msgstr ""
 
 msgid "Off"
+msgstr ""
+
+#, python-format
+msgid "Only the first %d changes are shown."
 msgstr ""
 
 msgid "OpenSubtitles"
@@ -612,6 +739,13 @@ msgid "OpenSubtitles.org website download limit reached (captcha), try again lat
 msgstr ""
 
 msgid "OpenSubtitles.org: too many requests, try again later"
+msgstr ""
+
+msgid "Original restored"
+msgstr ""
+
+#, python-format
+msgid "Overlapping times fixed: %d"
 msgstr ""
 
 #, python-format
@@ -684,6 +818,9 @@ msgstr ""
 msgid "Press RED to open subtitle picker - Press OK to hide/unhide - Press MENU to open subtitle style settings - Press INFO to open help screen"
 msgstr ""
 
+msgid "Preview"
+msgstr ""
+
 msgid "Prijevodi-Online did not return a subtitle file"
 msgstr ""
 
@@ -692,6 +829,12 @@ msgstr "Provider"
 
 msgid "Provider name"
 msgstr "Naam van de Provider"
+
+msgid "Provider not found"
+msgstr ""
+
+msgid "Providers"
+msgstr ""
 
 msgid "RED: Open subtitle picker"
 msgstr ""
@@ -708,6 +851,9 @@ msgstr "Verversingsvertraging"
 msgid "Release"
 msgstr "Release"
 
+msgid "Remove"
+msgstr ""
+
 msgid "Remove (file)"
 msgstr "Verwijder (bestand)"
 
@@ -720,11 +866,50 @@ msgstr "Verwijder item (Lijst + Bestand)"
 msgid "Remove action"
 msgstr "Verwijder de actie"
 
+msgid "Remove advertising lines"
+msgstr ""
+
+msgid "Remove formatting tags"
+msgstr ""
+
+msgid "Remove hearing impaired notes"
+msgstr ""
+
+msgid "Remove speaker names"
+msgstr ""
+
+msgid "Removes [descriptions] and (sounds) and lines with only music notes."
+msgstr ""
+
+msgid "Removes italic, bold, color and position tags."
+msgstr ""
+
+msgid "Removes names in capitals at the start of a line, e.g. 'JOHN:'."
+msgstr ""
+
+msgid "Removes web addresses and credit lines of subtitle sites and translators."
+msgstr ""
+
 msgid "Reset"
 msgstr "Reset"
 
 msgid "Reset Defaults"
 msgstr "Reset naar standaard"
+
+msgid "Restore original"
+msgstr ""
+
+msgid "Restore original subtitles"
+msgstr ""
+
+msgid "Restore the original file from the backup?"
+msgstr ""
+
+msgid "Restore the original subtitles from the backup?"
+msgstr ""
+
+msgid "Resume the subtitles before saving the delay"
+msgstr ""
 
 msgid "Romanian"
 msgstr ""
@@ -767,6 +952,27 @@ msgstr "Sla de ondertitels op naar"
 
 msgid "Save to"
 msgstr "Sla op naar"
+
+msgid "Saved"
+msgstr ""
+
+#, python-format
+msgid "Saved as %s"
+msgstr ""
+
+#, python-format
+msgid "Saved delay of this channel applied: %+.1f s"
+msgstr ""
+
+#, python-format
+msgid "Saved delay of this event applied: %+.1f s"
+msgstr ""
+
+msgid "Saved delays"
+msgstr ""
+
+msgid "Saved on"
+msgstr ""
 
 msgid "Search"
 msgstr "Zoeken"
@@ -851,6 +1057,10 @@ msgstr "Bron van de titel niet bekend"
 msgid "Spanish"
 msgstr ""
 
+#, python-format
+msgid "Speaker names: %d"
+msgstr ""
+
 msgid "Starting background tasks for details scraping and image download..."
 msgstr ""
 
@@ -915,6 +1125,12 @@ msgstr "Positie van de ondertitels"
 
 msgid "Subtitles Time"
 msgstr "Tijd van de ondertitels"
+
+#, python-format
+msgid ""
+"Subtitles cleaned up and saved as\n"
+"%s"
+msgstr ""
 
 msgid "Subtitles download path"
 msgstr "Ondertitels download path"
@@ -991,6 +1207,9 @@ msgstr ""
 msgid "TV show"
 msgstr "TV show"
 
+msgid "TV shows"
+msgstr ""
+
 msgid "Tamil"
 msgstr ""
 
@@ -1001,6 +1220,10 @@ msgid "Test login"
 msgstr ""
 
 msgid "Thai"
+msgstr ""
+
+#, python-format
+msgid "The file is saved as UTF-8 SubRip (%s), the original is kept as .bak."
 msgstr ""
 
 msgid ""
@@ -1087,6 +1310,9 @@ msgstr ""
 msgid "Use File path"
 msgstr "Bestandslocatie?"
 
+msgid "Use the saved delay of the event or channel"
+msgstr ""
+
 msgid "User defined"
 msgstr "Gebruikergedefinieerd"
 
@@ -1144,6 +1370,12 @@ msgid "amber"
 msgstr ""
 
 msgid "apply now"
+msgstr ""
+
+msgid "apply the saved delay of the event or channel"
+msgstr ""
+
+msgid "backup"
 msgstr ""
 
 msgid "beige"
@@ -1290,6 +1522,9 @@ msgstr ""
 msgid "match %d%%"
 msgstr ""
 
+msgid "merged into the subtitle before"
+msgstr ""
+
 msgid "mint"
 msgstr ""
 
@@ -1318,6 +1553,9 @@ msgstr "geen inloggegevens aangegeven, voer deze in en probeer het opnieuw"
 
 #, python-format
 msgid "no subtitle in %s"
+msgstr ""
+
+msgid "not set"
 msgstr ""
 
 msgid "offset"
@@ -1356,6 +1594,9 @@ msgstr "Paars"
 msgid "red"
 msgstr "Rood"
 
+msgid "removed"
+msgstr ""
+
 msgid "reset subtitles delay/fps"
 msgstr "herstel de ondertitels vertraging/fps"
 
@@ -1368,11 +1609,17 @@ msgstr "hervat het afspelen van de ondertitels"
 msgid "save"
 msgstr ""
 
+msgid "save the delay for this event and channel"
+msgstr ""
+
 msgid "search"
 msgstr ""
 
 msgid "seconds"
 msgstr "seconden"
+
+msgid "set - leave empty to keep it"
+msgstr ""
 
 msgid "settings"
 msgstr "instellingen"

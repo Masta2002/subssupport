@@ -3,6 +3,7 @@ Created on Sep 16, 2014
 
 @author: marko
 '''
+import os
 import time
 
 from Components.ActionMap import ActionMap, HelpableActionMap
@@ -24,6 +25,7 @@ from .compat import eConnectCallback
 from .e2_utils import getFps, fps_float, BaseMenuScreen, getDesktopSize, scaled
 from .parsers.baseparser import ParseError
 from .process import LoadError, DecodeError, ParserNotFoundError
+from .utils import ChannelDelayStore
 from .subtitles import SubsChooser, initSubsSettings, SubsScreen, \
     SubsLoader, PARSERS, ALL_LANGUAGES_ENCODINGS, ENCODINGS, \
     SubsSetupExternal, warningMessage
@@ -32,6 +34,7 @@ config.plugins.subsSupport = ConfigSubsection()
 config.plugins.subsSupport.dvb = ConfigSubsection()
 config.plugins.subsSupport.dvb.autoSync = ConfigOnOff(default=True)
 config.plugins.subsSupport.dvb.fpsDriftEnable = ConfigOnOff(default=False)
+config.plugins.subsSupport.dvb.savedDelay = ConfigOnOff(default=True)
 
 config.plugins.subsSupport.dvb.fpsRatio_23_976 = ConfigText(default="1.0000", fixed_size=False)
 config.plugins.subsSupport.dvb.fpsRatio_24_000 = ConfigText(default="1.0000", fixed_size=False)
@@ -57,6 +60,8 @@ class SubsSetupDVBPlayer(BaseMenuScreen):
     def buildMenu(self):
         lst = []
         lst.append(getConfigListEntry(_("Auto sync to current event"), self.dvbSettings.autoSync))
+        lst.append(getConfigListEntry(_("Use the saved delay of the event or channel"), self.dvbSettings.savedDelay,
+                                      _("Key 6 in the DVB player saves the delay, key 5 applies it again.")))
         # no spacer or hint rows: OK on a ConfigNothing row opens an empty choice list, the hint is the description
         hint = _("Subtitles late: decrease ratio. Subtitles rush: increase ratio")
         lst.append(getConfigListEntry(_("Try to correct FPS drift with FPS ratio"), config.plugins.subsSupport.dvb.fpsDriftEnable, hint))
@@ -116,7 +121,9 @@ class SubsSupportDVB(object):
                     config.plugins.subsSupport.dvb.autoSync.value,
                     False,
                     None,
-                    self.subsSettings.external
+                    self.subsSettings.external,
+                    ChannelDelayStore(os.path.join(self.subsSettings.search.downloadHistory.path.value, 'subsdvbdelay.json')),
+                    config.plugins.subsSupport.dvb.savedDelay.value
                 )
         else:
             print('[SubsSupportDVB] no subtitles selected, exit')
@@ -468,7 +475,7 @@ class DVBExternalStyleScreen(Screen, ConfigListScreen, HelpableScreen):
 class SubsControllerDVB(Screen, HelpableScreen):
     fpsChoices = ["23.976", "23.980", "24.000", "25.000", "29.970", "30.000"]
 
-    def __init__(self, session, engine, autoSync=False, setSubtitlesFps=False, subtitlesFps=None, externalSettings=None):
+    def __init__(self, session, engine, autoSync=False, setSubtitlesFps=False, subtitlesFps=None, externalSettings=None, delayStore=None, useSavedDelay=False):
         desktopSize = getDesktopSize()
         controllerVerticalOffset = scaled(50)
         windowPosition = (int(0.03 * desktopSize[0]), int(0.05 * desktopSize[1]) + controllerVerticalOffset)
@@ -525,6 +532,9 @@ class SubsControllerDVB(Screen, HelpableScreen):
         else:
             self.providedSubtitlesFps = None
         self.externalSettings = externalSettings
+        self.delayStore = delayStore
+        self.autoSync = autoSync
+        self.useSavedDelay = useSavedDelay and delayStore is not None
         self.hideTimer = eTimer()
         self.hideTimer_conn = eConnectCallback(self.hideTimer.timeout, self.hideStatus)
         self.hideTimerDelay = 5000
@@ -563,6 +573,8 @@ class SubsControllerDVB(Screen, HelpableScreen):
             "showHelp": (self.showHelp, _("show help")),
             "confirmClose": (self.confirmClose, _("exit (confirm)")),
             "externalStyle": (self.externalStyle, _("show subtitle style settings")),
+            "applySavedDelay": (self.applySavedDelay, _("apply the saved delay of the event or channel")),
+            "saveDelay": (self.saveDelay, _("save the delay for this event and channel")),
         }, -1)
 
         try:
@@ -577,8 +589,8 @@ class SubsControllerDVB(Screen, HelpableScreen):
         self.onLayoutFinish.append(self.showStatusWithTimer)
         if setSubtitlesFps and self.providedSubtitlesFps:
             self.onFirstExecBegin.append(self.setProvidedSubtitlesFps)
-        if autoSync:
-            self.onFirstExecBegin.append(self.eventSync)
+        if autoSync or self.useSavedDelay:
+            self.onFirstExecBegin.append(self.firstSync)
         self.onClose.append(self.engine.close)
         self.onClose.append(self.delTimers)
 
@@ -621,6 +633,8 @@ class SubsControllerDVB(Screen, HelpableScreen):
             _("RED: Open subtitle picker"),
             _("YELLOW: Sync subtitle to current event"),
             _("BLUE: Change subtitles FPS"),
+            _("5: Apply the saved delay"),
+            _("6: Save the delay for this event and channel"),
             _("OK: Show/Hide status panel"),
             _("LEFT: Previous subtitle"),
             _("RIGHT: Next subtitle"),
@@ -825,6 +839,65 @@ class SubsControllerDVB(Screen, HelpableScreen):
             self.statusLocked = True
             self.showStatus()
 
+    def firstSync(self):
+        if not (self.useSavedDelay and self.applySavedDelay(quiet=True)) and self.autoSync:
+            self.eventSync()
+
+    def getChannel(self):
+        ref = self.session.nav.getCurrentlyPlayingServiceReference()
+        if ref is None:
+            return None
+        return hasattr(ref, 'toCompareString') and ref.toCompareString() or ref.toString()
+
+    def getEventProgress(self):
+        """(event name, ms since the event start) or (None, None)"""
+        event = self.session.screen["Event_Now"].getEvent()
+        if event is None or not event.getBeginTime():
+            return None, None
+        return (event.getEventName() or '').strip(), (time.time() - event.getBeginTime()) * 1000
+
+    def saveDelay(self):
+        if self.delayStore is None:
+            return
+        eventName, progress = self.getEventProgress()
+        subsTime = self.engine.getSubtitlesTime()
+        if progress is None:
+            message = _("Cannot save the delay, event is not available")
+        elif subsTime is None:
+            message = _("Resume the subtitles before saving the delay")
+        else:
+            delay = int(subsTime - progress)
+            ratio = self.engine.subsFpsRatio
+            fps = abs(ratio - 1) > 1e-6 and self.engine.getSubsFps() or None
+            if self.delayStore.set(self.getChannel(), eventName, delay, fps and float(fps)):
+                message = _("Delay saved for this event and channel: %+.1f s") % (delay / 1000.0)
+            else:
+                message = _("Cannot save the delay")
+        self.session.open(MessageBox, message, MessageBox.TYPE_INFO, simple=True, timeout=3)
+
+    def applySavedDelay(self, quiet=False):
+        if self.delayStore is None:
+            return False
+        eventName, progress = self.getEventProgress()
+        entry, ofEvent = self.delayStore.get(self.getChannel(), eventName) if progress is not None else (None, False)
+        if not entry:
+            if not quiet:
+                message = progress is None and _("cannot sync to event, event is not available") or _("No saved delay for this channel")
+                self.session.open(MessageBox, message, MessageBox.TYPE_INFO, simple=True, timeout=3)
+            return False
+        if entry.get('fps'):
+            self.engine.setSubsFps(fps_float(entry['fps']))
+            self.updateSubtitlesFps()
+        delay = entry.get('delay', 0)
+        self.engine.seekTo(progress + delay)
+        if ofEvent:
+            message = _("Saved delay of this event applied: %+.1f s") % (delay / 1000.0)
+        else:
+            message = _("Saved delay of this channel applied: %+.1f s") % (delay / 1000.0)
+        self.session.open(MessageBox, message, MessageBox.TYPE_INFO, simple=True, timeout=3)
+        self.showStatus(True)
+        return True
+
     def eventSync(self):
         event = self.session.screen["Event_Now"].getEvent()
         if event is not None:
@@ -993,6 +1066,12 @@ class SubsEngineDVB(object):
     def isPaused(self):
         return self.paused
 
+    def getSubtitlesTime(self):
+        """current time on the subtitles timeline in ms (fps ratio applied), None while paused"""
+        if self.paused or not self.subsList:
+            return None
+        return self.subsList[self.refposition]['start'] / 90 * self.fpsRatio + time.time() * 1000 - self.reftime
+
     def start(self):
         self.fpsRatio = self.subsFpsRatio * self.getFpsDriftOverride()
         self.renderer.show()
@@ -1022,7 +1101,11 @@ class SubsEngineDVB(object):
         self.renderer.hideSubtitle()
 
     def startHideTimer(self):
-        self.hideTimer.start(int(self.subsList[self.position]['duration'] * self.fpsRatio), True)
+        # hide at the end of the subtitle on the timeline: a subtitle shown late (overlapping or
+        # duplicated lines) must not push all following subtitles back by its full duration
+        sub = self.subsList[self.position]
+        hideTime = self.reftime + (sub['end'] - self.subsList[self.refposition]['start']) / 90 * self.fpsRatio
+        self.hideTimer.start(max(int(hideTime - time.time() * 1000), 0), True)
 
     def hideTimerCallback(self):
         self.hideTimer.stop()
