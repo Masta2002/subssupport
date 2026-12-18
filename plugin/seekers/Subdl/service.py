@@ -7,7 +7,7 @@ import requests
 
 from .. import _
 from ..seeker import BaseSubtitlesError, SubtitlesErrors
-from ..user_agents import get_api_user_agent, get_random_ua
+from ..user_agents import get_api_user_agent
 from ..utilities import languageTranslate, log, saveSubtitle, stripYear, wantedLanguages
 
 SEARCH_URL = "https://api.subdl.com/api/v1/subtitles"
@@ -107,7 +107,8 @@ def download_subtitles(subtitles_list, pos, zip_subs, tmp_sub_dir, sub_folder, s
     api_key = _api_key()
     # the cdn serves free keys only for some url forms, try them in order
     attempts = [url, re.sub(r"\.(zip|rar)$", "", url), "%s?api_key=%s" % (url, quote_plus(api_key))]
-    headers = {"User-Agent": get_random_ua(), "Accept": "*/*"}
+    # the cdn's bot check blocks a browser user agent sent from a non-browser, our own agent name passes
+    headers = {"User-Agent": get_api_user_agent(), "Accept": "*/*"}
     content = None
     for attempt in attempts:
         try:
