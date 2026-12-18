@@ -181,7 +181,6 @@ def cleanCues(cues, options=None):
     return result, stats
 
 
-
 def outputPath(subsPath):
     """cleaned SubRip file: the file itself for .srt, else <name>.srt"""
     base, ext = os.path.splitext(subsPath)
